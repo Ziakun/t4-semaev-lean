@@ -1,0 +1,692 @@
+% Self-contained pdfLaTeX source. Compile twice. No external bibliography.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[a4paper,textwidth=155mm,top=26mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=28pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{22,54,84}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={Counting zero sums on elliptic curves by valuations of Semaev polynomials},
+pdfauthor={Oleg Ziakun},pdfsubject={Elliptic curves over local and finite fields},
+pdfkeywords={summation polynomials, valuations, elliptic curves, sumsets, additive energy}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Zero sums on elliptic curves}
+\fancyhead[R]{\small\scshape Valuations of Semaev polynomials}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\raggedbottom
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\good}{\mathcal G}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\av}{\mathbb E}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\card}{\#}
+\newcommand{\eqn}[1]{\eqref{#1}}
+\newcommand{\papername}{Counting zero sums on elliptic curves\\[2pt]by valuations of Semaev polynomials}
+\newcommand{\byline}{Oleg Ziakun}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink}\papername\par}
+\ifx\byline\empty\else\vspace{9pt}{\large\byline\enspace{\normalsize\textperiodcentered}\enspace
+  {\normalsize\href{mailto:olegziakun@gmail.com}{\texttt{olegziakun@gmail.com}}}\par}\fi
+\vspace{8pt}
+{\small 12 December 2026\par}
+\end{center}
+\vspace{3pt}
+\begin{abstract}
+\noindent
+For a short integral Weierstrass equation and a prime $p>3$ of good
+reduction, we count ordered zero sums of points over $\F_p$ with
+prescribed abscissas. If the associated integer value $N$ of the
+$n$th Semaev summation polynomial is nonzero, the number of tuples
+is at most $2\ord_p N$. The constant is sharp, even for four
+distinct abscissas. The estimate allows repeated abscissas and points of
+order two. Its proof separates signed sums in characteristic zero and
+bounds the Galois orbits of their abscissas. As an application, for the
+set $F$ of points with $1\le x\le\lfloor p^{1/m}\rfloor$, we obtain
+$|mF|\sim p/m!$ and asymptotic uniqueness of unordered representations
+on a density-one set of primes. The sufficient condition improves from
+$m!\ge v(p)64^m\log(2p)$ to $m!\ge v(p)4^m\log(2p)$, uniformly for
+$2\le m\le K\log\log p$ and each prescribed $v(p)\to\infty$.
+\end{abstract}
+\smallskip
+\noindent{\small\textit{2020 Mathematics Subject Classification.}
+Primary 11G07. Secondary 11B13, 11G05, 14H52.\\
+\textit{Keywords.} Elliptic curves, summation polynomials, $p$-adic valuations, additive energy.}
+
+\section{A local counting theorem}\label{sec:intro}
+Fix $A,B\in\Z$ with $4A^3+27B^2\ne0$. Write $E$ for the curve
+$y^2=g(x)=x^3+Ax+B$, with identity $O$. Let $\good$ be the set of
+primes $p>3$ not dividing $4A^3+27B^2$. For $n\ge3$ and
+$\xx=(x_1,\ldots,x_n)\in\Z^n$, put
+\[
+ R_p(\xx)=\card\left\{(Q_1,\ldots,Q_n)\in(E(\F_p)\setminus\{O\})^n:
+    \ x(Q_i)=\bar x_i\ \text{for every }i,\quad \sum_i Q_i=O\right\}.
+\]
+Here $\bar x_i$ denotes reduction modulo $p$. Each tuple is counted once,
+even if one or more of its entries equal their negatives.
+Let $S_n$ denote the integral summation polynomial of Semaev
+\cite[Theorem~1]{Semaev}, with the normalization in Section~\ref{sec:proof}.
+
+\begin{theorem}[Local multiplicity bound]\label{thm:local}
+For every $p\in\good$ and every $\xx\in\Z^n$ with
+$N=S_n(\xx;A,B)\ne0$,
+\begin{equation}\label{eq:local}
+                    R_p(\xx)\le 2\ord_p N .
+\end{equation}
+The coefficient $2$ is best possible even for $n=4$ and pairwise
+distinct abscissas modulo $p$.
+\end{theorem}
+
+A zero of $S_n$ modulo $p$ detects a relation over an algebraic closure.
+Theorem~\ref{thm:local} bounds the number of relations over the prime
+field using the exponent of $p$ in a single nonzero integer. For instance,
+if $p\mid N$ but $p^2\nmid N$, any solution containing a point with
+nonzero ordinate determines every solution up to simultaneous negation.
+Indeed, it and its negative already exhaust the bound.
+
+
+\begin{corollary}[Divisibility across primes]\label{cor:incidence}
+For $N\ne0$ one has
+\begin{equation}\label{eq:weighted}
+ \prod_{\substack{p\in\good\\R_p(\xx)>0}}p^{\ceil{R_p(\xx)/2}}\ \mid\ |N|,
+ \qquad
+ \sum_{p\in\good} R_p(\xx)\log p\le 2\log|N|.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:local} bounds each exponent by $\ord_p N$. This also
+shows that the product is finite. Taking logarithms gives the second claim.
+\end{proof}
+
+\paragraph{Relation to earlier work.}
+Semaev's summation polynomials encode the existence of zero sums
+\cite{Semaev}. Barroero, Capuano, M\'erai, Ostafe and Sha
+\cite[Lemmas 3.7--3.8]{BCMOS} give a recursive formulation and height
+bounds in a problem involving reduction modulo primes.
+Products indexed by signs also occur in Saito, Yokoyama, Kobayashi
+and Yamamoto \cite[Lemma 1 and Theorem 4]{SYKY}, who relate summation
+polynomials to norms of elliptic net polynomials.
+Akbary, Bleaney and Yazdani \cite[Proposition 1.7]{ABY} relate valuations
+of normalized net polynomials to denominators for independent rational
+points. Here the objects counted are actual tuples in a prescribed fibre
+over $\F_p$. We allow coincidences among the abscissas, with no
+independence hypothesis on the points.
+
+The distinction between a sign pattern and a tuple matters at a point
+of order two. In the proof, a factor counting redundant signs also bounds
+the size of a local Galois orbit. Their cancellation gives a constant
+independent of the number of summands.
+
+\paragraph{Application to intervals.}
+For an integer $1\le Y<p$, let
+\[
+ F_p(Y)=\{Q\in E(\F_p)\setminus\{O\}: x(Q)\in\{\bar1,\ldots,\bar Y\}\}.
+\]
+Both ordinates are retained when distinct. For a finite subset $F$ of an
+abelian group and $r\ge1$, let $rF$ be its $r$-fold sumset, with repetitions
+allowed. Let $M_r(F)$ be the number of size-$r$ multisets drawn from $F$
+and $U_r(F)$ the number whose sum is attained by exactly one such
+multiset. The same integer $U_r(F)$ counts uniquely represented elements
+of $rF$.
+
+\begin{theorem}[Factorial asymptotic and uniqueness]\label{thm:factorial}
+Let $K>0$ and let $v:\N\to\R$ tend to $+\infty$. There is a set
+$\mathcal S\subseteq\good$ of natural density one among the primes such
+that, as $p\to\infty$ in $\mathcal S$, the following assertions hold
+uniformly for integers $2\le m\le K\log\log p$. Put
+$X=\floor{p^{1/m}}$, $F=F_p(X)$ and $f=|F|$.
+Whenever
+\begin{equation}\label{eq:test}
+                    m!\ge v(p)\,4^m\log(2p),
+\end{equation}
+one has
+\begin{equation}\label{eq:asym}
+ |mF|\sim \frac{f^m}{m!}\sim\frac{p}{m!},\qquad
+ \frac{U_m(F)}{M_m(F)}\longrightarrow1,\qquad
+ \frac{U_m(F)}{|mF|}\longrightarrow1 .
+\end{equation}
+For $r=m-1$ on the same interval, throughout the full range of $m$,
+\begin{equation}\label{eq:minus}
+ |rF|\sim\frac{f^r}{r!},\qquad
+ \frac{U_r(F)}{M_r(F)}\longrightarrow1,\qquad
+ \frac{U_r(F)}{|rF|}\longrightarrow1 .
+\end{equation}
+\end{theorem}
+
+Density one means $\card\{p\le x:p\in\mathcal S\}/\pi(x)\to1$.
+The set may depend on $E,K,v$ and works for every error tolerance.
+No monotonicity of $v$ is imposed. The last ratio in \eqn{eq:asym}
+concerns only elements represented by a sum.
+
+Theorem~2 of \cite{Sul} gives these conclusions with $64^m$ in
+\eqn{eq:test} and already includes \eqn{eq:minus}. Its Proposition~7
+bounds the number of choices of ordinates for each contributing prime by
+$2^{2m}$. Using \eqn{eq:weighted} instead replaces $16^m$ by $4^m$ in
+the relevant mean estimate. Controlling the endpoints of each interval
+before summing the factorial tail avoids a further exponential loss.
+Section~\ref{sec:orders} exhibits orders covered by \eqn{eq:test} for
+which even the condition with $16^m$ fails.
+
+\section{Proof of the local bound}\label{sec:proof}
+In the short Weierstrass model the initial polynomial is
+\begin{align*}
+ S_3(X,Y,Z)={}&(X-Y)^2 Z^2-2\big((X+Y)(XY+A)+2B\big)Z\\
+              &+(XY-A)^2-4B(X+Y).
+\end{align*}
+For $n\ge4$ we use the recursion
+\[
+ S_n(X_1,\ldots,X_n)=\operatorname{Res}_T
+ \big(S_{n-1}(X_1,\ldots,X_{n-2},T), S_3(X_{n-1},X_n,T)\big).
+\]
+The resultant is taken in the polynomial ring before specialization.
+Over an algebraically closed field of characteristic zero, $S_n=0$
+exactly when affine points over the prescribed abscissas can sum to $O$
+\cite{Semaev,BCMOS}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:local}]
+Write $a=\ord_p N$. Assume $R_p(\xx)>0$ and fix one tuple
+$(Q_1,\ldots,Q_n)$ counted by $R_p(\xx)$. Work over
+$L=\overline{\Q}_p$ with the valuation $\nu$ normalized by $\nu(p)=1$
+and valuation ring $\OO_L$. Good reduction gives a homomorphism
+$E(L)\to\widetilde E(\overline{\F}_p)$, by passage through finite
+extensions \cite[Chapter VII, Proposition 2.1]{Sil}. We view the $Q_i$
+as points of the reduced curve.
+
+\smallskip\noindent\textit{Separation of the lifts.}
+For $i=2,\ldots,n$, choose integers $x'_i\equiv x_i\pmod{p^{a+1}}$
+and points $P_i$ over $x'_i$ reducing to $Q_i$. For each such $x'_i$,
+both roots of $y^2=g(x'_i)$ are integral, and one reduces to $y(Q_i)$.
+Thus there are infinitely many possible $P_i$ for each index.
+We can choose them so that all $2^{n-1}$ sums
+\[
+                T_s=\sum_{i=2}^n s_iP_i,\qquad s_i\in\{1,-1\},
+\]
+are distinct. Indeed, start with the singleton $\{O\}$. If $D$ is the
+set of distinct sums already constructed, the translates $D+P_i$ and
+$D-P_i$ are disjoint unless $2P_i\in D-D$. Each fibre of multiplication
+by $2$ is finite, so we can avoid the forbidden set. No final sum is
+$O$, since $T_{-s}=-T_s$ and $s\ne-s$.
+
+\smallskip\noindent\textit{Counting sign patterns.}
+Retain those $s$ for which $\sum_{i=2}^n s_iQ_i\in\{Q_1,-Q_1\}$.
+Let $t$ be the number of pairs $\{s,-s\}$ retained, and set
+\[
+ z=\card\{i\ge2:Q_i=-Q_i\},\qquad d=2^z .
+\]
+Every admissible tuple of the last $n-1$ points determines the first
+point uniquely. Each such tuple arises from exactly $d$ patterns, since
+a sign is redundant precisely at a self-opposite point. Hence
+\begin{equation}\label{eq:count}
+                         2t=dR_p(\xx).
+\end{equation}
+There is no extra factor when $Q_1=-Q_1$.
+
+\smallskip\noindent\textit{Separated roots.}
+For one representative of each retained pair, put $b_s=x(T_s)$.
+Equal abscissas would give $T_s=\pm T_{s'}$, so the $t$ elements $b_s$
+are distinct. Each $T_s$ reduces to an affine point with abscissa
+$\bar x_1$. Thus $b_s\in\OO_L$ and $\nu(b_s-x_1)>0$.
+The polynomial
+\[
+                   H(T)=S_n(T,x'_2,\ldots,x'_n)\in\Z[T]
+\]
+vanishes at every $b_s$, by adjoining $-T_s$ to the lifted signed
+tuple. Moreover $H(x_1)\equiv N\pmod{p^{a+1}}$, so
+$\nu(H(x_1))=a$. In particular none of the $b_s$ equals $x_1$.
+
+\smallskip\noindent\textit{Cost of each root.}
+Every $\sigma\in\operatorname{Gal}(L/\Q_p)$ preserves $\nu$ and fixes
+$x'_i$, hence $\sigma P_i\in\{P_i,-P_i\}$. Its reduction is still $Q_i$,
+whose coordinates belong to $\F_p$. A change to the opposite point can
+therefore occur only at one of the $z$ indices above. It follows that
+$u_s=b_s-x_1$ has at most $d$ distinct conjugates. If there are $c$ of
+them, their product is fixed by the Galois group and lies in $\Q_p^*$.
+All have the same positive valuation. Consequently
+\[
+             c\,\nu(u_s)\in\Z_{>0},\qquad \nu(u_s)\ge 1/c\ge1/d.
+\]
+Since $H$ has integral coefficients and the $b_s$ are distinct integral
+roots, successive division by the monic polynomials $T-b_s$ gives
+$H(T)=G(T)\prod_s(T-b_s)$ with $G\in\OO_L[T]$. Thus
+\[
+                a=\nu(H(x_1))\ge\sum_s\nu(x_1-b_s)\ge t/d .
+\]
+Combining this with \eqn{eq:count} proves \eqn{eq:local}.
+The examples below prove sharpness.
+\end{proof}
+
+
+\begin{example}[Three distinct abscissas]\label{ex:three}
+Take $E:y^2=x^3+1$, $p=7$ and $\xx=(1,2,4)$. Then
+$S_3(1,2,4)=-56$, with valuation one. The three points with ordinate
+$3$ lie on a horizontal line, as do their negatives with ordinate $4$.
+Both triples sum to $O$, so $R_7(\xx)=2$.
+\end{example}
+
+\begin{example}[Sharpness for a collision of two sums]\label{ex:four}
+Take $E:y^2=x^3-x+1$, $p=19$ and $\xx=(1,2,3,4)$. Direct calculation
+gives
+\[
+ S_4(\xx)=\operatorname{Res}_T(T^2-10T-3,T^2-158T+141)
+         =-258096=-19\cdot13584 .
+\]
+The last factor is prime to $19$. On $E(\F_{19})$ one has
+\[
+ (1,1)+(2,11)=(2,8),\qquad (3,5)+(4,2)=(2,11).
+\]
+The right sides are negatives of one another. The displayed tuple and
+its simultaneous negative give $R_{19}(\xx)=2$. All four abscissas lie
+in $[1,\floor{\sqrt{19}}]$, the interval used for two summands.
+\end{example}
+
+\section{Averaging the number of relations}\label{sec:mean}
+Throughout the remainder, $E$ is fixed. For a large power of two $P$,
+write $\av_P$ for the uniform average over $\good\cap[P,2P)$.
+This set has cardinality $\asymp P/\log P$ by the prime number theorem.
+All logarithms are natural.
+
+For $r\ge2$ and $1\le Y<P$, let $D_r(p,Y)$ count ordered tuples of
+$2r$ points of $F_p(Y)$ summing to $O$ in which some abscissa occurs an
+odd number of times. Write $\mathcal E_r(p,Y)$ for the count without
+this restriction. Since $F_p(Y)=-F_p(Y)$, the latter is also the number
+of ordered pairs of $r$-tuples with equal sum.
+
+\begin{proposition}\label{prop:mean}
+For integers $r\ge2$, uniformly in $Y$ as above, there is a constant
+$C_E\ge1$ such that
+\begin{align}
+ \av_P D_r(p,Y)
+  &\ll_E Y^{r-1/48}(C_Er)^{2r}
+           + \frac{r4^rY^{2r}\log(2Y)}{P}, \label{eq:odd}\\
+ \av_P \mathcal E_r(p,Y)
+  &\ll_E Y^r(C_Er)^{2r}
+           + \frac{r4^rY^{2r}\log(2Y)}{P}. \label{eq:all}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Fix $\xx\in[1,Y]^{2r}\cap\Z^{2r}$ and evaluate $N=S_{2r}(\xx;A,B)$
+over $\Z$. Distinct integers in this interval remain distinct modulo
+every prime of the block. For $N\ne0$, Corollary~\ref{cor:incidence} gives
+\begin{equation}\label{eq:pointmean}
+ \av_P R_p(\xx)
+   \le \frac{2\log|N|}{\card(\good\cap[P,2P))\log P}
+   \ll \frac{\log|N|}{P}.
+\end{equation}
+In the normalization of \cite[Section 3, (2)]{Sul},
+\begin{equation}\label{eq:height}
+                \log|N|\ll_E r4^r\log(2Y).
+\end{equation}
+For completeness, let $h_n$ be the sum of the absolute values of the
+coefficients of $S_n$, with $A,B$ also treated as variables. The degrees
+in the shared variable in the recursion are $2^{n-3}$ and $2$.
+The Sylvester determinant, bounded by the product of its row sums of
+coefficient norms, gives
+$h_3=28$ and $h_n\le h_{n-1}^2\,28^{2^{n-3}}$.
+Hence $\log h_n\le(n-2)2^{n-3}\log28$.
+With weights $1,2,3$ for the abscissas, $A,B$, respectively, the
+weighted degree satisfies
+$W_3=4$ and $W_n=2W_{n-1}+2^{n-2}$, so
+$W_n=(n-1)2^{n-2}$. Indeed each determinant term has the sum of the
+row weights less the total degree $2\cdot2^{n-3}$ in the eliminated
+variable. Evaluating with $|x_i|\le Y$, $|A|\le (c_EY)^2$,
+$|B|\le(c_EY)^3$, $c_E\ge1$, proves \eqn{eq:height}.
+Summing \eqn{eq:pointmean} over at most $Y^{2r}$ tuples gives the second
+term of each estimate.
+
+For $N=0$ the abscissas admit a relation in characteristic zero.
+By \cite[Lemma 6]{Sul} the number of such tuples with an odd multiplicity
+is $\ll_E Y^{r-1/48}\exp(O_E(r\log(2r)))$. More precisely, the partition
+count in the proof of that lemma gives at most
+$Y^{r-1/48}(c'_E r)^{2r}$: there are at most $(2r)^{2r}$ partitions,
+and the bound per partition is exponential in $r$ times
+$Y^{r-1/48}$. For partitions into pairs the choice of an exceptional
+pair costs at most a further factor $r$, absorbed into the exponential.
+The at most $2^{2r}$ choices of ordinates can also be absorbed into
+$C_E^{2r}$. This proves \eqn{eq:odd}.
+For tuples with only even multiplicities, choose a pairing of the
+positions and one abscissa per pair. There are at most
+$(2r-1)!!\,Y^r$ choices before adjoining ordinates. This proves
+\eqn{eq:all}, after increasing $C_E$.
+\end{proof}
+
+The use of a valuation in \eqn{eq:pointmean} is essential to the saving
+in this argument. Counting prime divisors and then bounding the number of
+tuples independently by $2^{2r}$ would multiply the second term by
+$4^r$. The $4^r$ that remains in \eqn{eq:odd} comes from the height
+estimate \eqn{eq:height}.
+
+\section{The factorial asymptotic}\label{sec:factorial}
+We prove Theorem~\ref{thm:factorial}. Throughout a block take
+$2\le m\le K\log\log(2P)$, and write
+\[
+ L=L_m=\floor{P^{1/m}},\quad H=H_m=\floor{(2P)^{1/m}},
+ \quad X=\floor{p^{1/m}},\quad F=F_p(X),\quad f=|F|.
+\]
+In particular $L\le X\le H$. Put $L_*=\min_m L_m$. Uniformly in this
+range, $\log L_*\gg_K \log P/\log\log P$. Since
+$L^m\ge P(1-mP^{-1/m})$, for sufficiently large $P$ we have
+\begin{equation}\label{eq:end}
+ L^m\ge P/2,\qquad H^m\le2P,\qquad
+ (H/L)^m\le4,\qquad m\log(2H)\le2\log(2P).
+\end{equation}
+
+\subsection{Size of the interval set}\label{sec:size}
+We record the uniform estimate used below. For $1\le Y\le\sqrt{2P}$,
+Lemma~4 and Proposition~8 of \cite{Sul} imply
+\begin{equation}\label{eq:variance}
+ \av_P\bigl(\size{F_p(Y)}-Y\bigr)^2
+       \ll_E \log P\big(Y^{3/2}+Y^2P^{-1/128}\big).
+\end{equation}
+Indeed, use $j=2$, Burgess parameter $6$, $C=2$ and $\sigma=1/128$
+in that proposition. The centering term $n_1$, the number of integer
+abscissas in the interval for which $g(x)$ is a nonzero square in
+$\Z$, is $O_E(\sqrt Y)$ by the cited lemma. Its square is absorbed
+in \eqn{eq:variance}.
+
+Use a mesh on $[L,H]$ including both endpoints with step
+$\floor{L/(\log P)^2}$, shortening the last step if necessary.
+By \eqn{eq:end} there are $O((\log P)^2)$ nodes. For each node $Y$,
+Chebyshev's inequality bounds the fraction of block primes with
+$\big|\size{F_p(Y)}-Y\big|>Y/(\log P)^2$ by
+\[
+                O_E\big((\log P)^5(L_*^{-1/2}+P^{-1/128})\big).
+\]
+The sum over the meshes and all $m$ tends to zero. By monotonicity
+between nodes, outside a fraction $o(1)$ of the block primes we have
+simultaneously
+\begin{equation}\label{eq:size}
+ f=X\big(1+O_E((\log P)^{-2})\big),\qquad f^m/p=1+o(1).
+\end{equation}
+For the second relation use $X^m/p\ge1-mp^{-1/m}$ and
+$m=O_K(\log\log P)$.
+
+
+\subsection{Uniform control of the collision counts}
+For $2\le r\le m$ define the nonnegative quantity
+\[
+                    Z_{r,m}(p)=\frac{D_r(p,H_m)}{L_m^r r!}.
+\]
+The factor $r!$ accounts for permutations in
+Section~\ref{sec:collisions}. Dividing \eqn{eq:odd} by $L^r r!$ and
+using \eqn{eq:end} gives
+\begin{equation}\label{eq:norm}
+ \av_P Z_{r,m}(p)
+ \ll_E L_*^{-1/48}(C_Er)^{2r}
+       +\frac{4^r\log(2P)}{r!\,L^{m-r}} .
+\end{equation}
+For the second term we used
+$H^{2r}/(PL^r)\le \big(H^{2m}/(PL^m)\big)L^{r-m}\le8L^{r-m}$.
+For $r=m$ or $r=m-1$ the first term sums to $o(1)$ over $m$,
+since $\log L_*\gg_K\log P/\log\log P$ whereas
+$r\log(2r)=O_K(\log\log P\log\log\log P)$.
+When $r=m-1\ge2$, the second terms sum to at most a constant times
+$e^4\log(2P)/L_*=o(1)$.
+
+To handle $r=m$ put
+\[
+ w_P=\min_{P<j\le2P,\ j\in\N}v(j),\quad
+ I_P=\{m\in\Z:2\le m\le K\log\log(2P),\
+           m!\ge w_P4^m\log(2P)\}.
+\]
+The endpoints of a sufficiently large dyadic block are composite.
+For each prime $p$ in the block, $I_P$ therefore contains every order
+$2\le m\le K\log\log p$ satisfying \eqn{eq:test}. We have $w_P\to\infty$. When $I_P$ is nonempty,
+$m_0=\min I_P$ tends to infinity along these blocks.
+The consecutive terms $4^m/m!$ have ratio $4/(m+1)\le1/2$ for
+$m\ge7$. Hence, for all large blocks with $I_P\ne\varnothing$,
+\begin{equation}\label{eq:tail}
+  \log(2P)\sum_{m\in I_P}\frac{4^m}{m!}
+   \le 2\log(2P)\frac{4^{m_0}}{m_0!}\le\frac{2}{w_P}=o(1).
+\end{equation}
+This step accommodates arbitrarily slow divergence of $v$.
+
+Let $Z(p)$ be the sum of $Z_{m,m}(p)$ over $I_P$ and of
+$Z_{m-1,m}(p)$ over all $3\le m\le K\log\log(2P)$.
+With $\delta_P=\av_P Z+1/\log P=o(1)$, Markov's inequality gives
+$Z(p)\le\sqrt{\delta_P}$ outside a fraction at most $\sqrt{\delta_P}$
+of the block primes. Intersecting with the event in \eqn{eq:size}
+controls every required order at once.
+
+\subsection{From ordered collisions to unique multisets}\label{sec:collisions}
+Fix a prime surviving both estimates. Let $r$ be an order just
+controlled. The case $r=1$ holds exactly when $f>0$, so we may take
+$r\ge2$. Write $B_r=f^r/r!$.
+Call a multiset \emph{simple} if its abscissas are distinct. After
+choosing $i$ points with distinct abscissas, at most $2i$ points are
+forbidden. Dividing the resulting count of ordered lists by $r!$
+shows that the number of simple multisets is $B_r(1+O(r^2/f))$.
+Also
+\[
+ M_r(F)=\binom{f+r-1}{r}=B_r(1+O(r^2/f)).
+\]
+Here and below the estimates are uniform, since $f\ge L_*/2$ for large
+$P$. In particular, there are $o(B_r)$ nonsimple multisets.
+
+Consider ordered pairs of distinct simple multisets with equal sum.
+If their sets of abscissas differ, some abscissa appears just once
+in the two lists together. Order both lists and negate the points of
+the second. This gives $(r!)^2$ tuples counted by $D_r(p,H_m)$.
+Splitting each tuple after its first $r$ entries and negating the second
+half recovers the original ordered pair of multisets. The number of these pairs is therefore at most
+\[
+ \frac{D_r(p,H_m)}{(r!)^2}
+    =Z_{r,m}(p)\frac{L_m^r}{r!}=o(B_r),
+\]
+because \eqn{eq:size} gives $(L_m/f)^r\le1+o(1)$.
+
+If the abscissa sets agree, order the points of the first multiset
+as $P_1,\ldots,P_r$ and match the second to it by abscissa. Its entries
+are $\eps_iP_i$, with $\eps_i\in\{\pm1\}$. Choose $j$ where the
+points differ. Then
+\[
+                2P_j=-\sum_{i\ne j}(1-\eps_i)P_i .
+\]
+There are at most four possibilities for $P_j$ once the other points
+and signs have been specified. Allowing all choices of $j$ and signs
+bounds the pair count by $4r2^r f^{r-1}=o(B_r)$, since
+$\log f\gg_K\log P/\log\log P$.
+
+Consequently only $o(B_r)$ simple multisets share their sum with another
+simple multiset. Among those still unique, any one nonsimple multiset
+can destroy uniqueness for at most one. Thus $U_r(F)\sim B_r$.
+The inequalities $U_r(F)\le |rF|\le M_r(F)$ yield both uniqueness
+ratios and the sumset asymptotic. For $r=m$ we use $f^m\sim p$.
+
+Finally, take the union of the surviving primes over all sufficiently
+large dyadic blocks. In blocks beyond any fixed cutoff the discarded
+fractions are bounded by their supremum on that tail, which tends to
+zero as the cutoff grows. Counting the last, possibly incomplete, block
+in full costs at most a factor $\pi(2x)/\pi(x)=O(1)$ up to $x$.
+The finitely many earlier blocks have density zero. This proves
+Theorem~\ref{thm:factorial} on a single set of the asserted density.
+\hfill$\square$
+
+\section{Consequences}\label{sec:orders}
+\subsection{Separating the sufficient conditions}
+Let $\Lambda=\log\log p$ and let $W_0$ be the positive inverse of
+$w\mapsto we^w$ on the positive real axis. For fixed $b>0$ define
+\[
+ t_b=\frac{\Lambda}{W_0(\Lambda/(eb))},\qquad m_b=\ceil{t_b}.
+\]
+The rounded order $m_4$ gives a concrete distinction between the
+factorial criteria.
+
+\begin{corollary}\label{cor:lambert}
+The conclusions of Theorem~\ref{thm:factorial} hold at $m=m_4$ on a
+density-one set of good primes. At this order,
+\[
+ \frac{m_4!}{4^{m_4}\log(2p)}\ge\sqrt{m_4}\quad\text{eventually},
+ \qquad
+ \frac{m_4!}{b^{m_4}\log(2p)}\longrightarrow0\quad(b>4).
+\]
+Moreover $m_{64}-m_4\sim(\log16)\Lambda/(\log\Lambda)^2$.
+\end{corollary}
+
+\begin{proof}
+The function $g_b(t)=t\log(t/(eb))$ satisfies $g_b(t_b)=\Lambda$
+and $g_b'(t)=\log(t/b)$. Thus, for large $p$,
+$0\le g_b(m_b)-\Lambda\le\log(m_b/b)$. Stirling's formula gives
+\[
+ \frac{m_b!}{b^{m_b}\log(2p)}
+  =(1+o(1))\sqrt{2\pi m_b}\,
+       \exp(g_b(m_b)-\Lambda).
+\]
+For $b=4$ this lies between $\sqrt{m_4}$ and $O(m_4^{3/2})$ eventually.
+Multiplication by $(4/b)^{m_4}$ proves the limit for $b>4$.
+Since $m_4\sim\Lambda/\log\Lambda$, we may apply
+Theorem~\ref{thm:factorial} with $K=1$ and $v(p)=\sqrt{m_4(p)}$,
+extending $v$ arbitrarily at small arguments.
+Finally $t_b\sim\Lambda/\log\Lambda$ uniformly for $4\le b\le64$,
+as follows by taking logarithms in $W_0(u)e^{W_0(u)}=u$.
+Implicit differentiation gives
+\[
+ \frac{dt_b}{d\log b}=\frac{t_b}{\log(t_b/b)}
+           \sim\frac{\Lambda}{(\log\Lambda)^2}.
+\]
+Integrate over $\log4\le\log b\le\log64$. Rounding contributes $O(1)$.
+\end{proof}
+
+The example with $m_{16}$ in \cite[Section 5]{Sul} also satisfies
+\eqn{eq:test} for a suitable diverging $v$. The calculation above shows
+why the $64^m$ criterion displayed in Theorem~2 of that version does
+not by itself give that example. The separation concerns sufficient
+conditions. Sharpness of \eqn{eq:local} leaves open the optimal base in
+\eqn{eq:test}.
+
+
+\subsection{One more summand on the same interval}
+The unrestricted estimate \eqn{eq:all} has a second application.
+For example, in the lower bound of \cite[Theorem 3]{Sul} the factor
+$16^{m+1}$ in the denominator can be replaced by $4^{m+1}$.
+
+\begin{corollary}\label{cor:extra}
+For $K,v$ as in Theorem~\ref{thm:factorial}, on a set of primes of
+density one, uniformly for $2\le m\le K\log\log p$, put $r=m+1$ and
+$F=F_p(\floor{p^{1/m}})$. Then
+\[
+ \frac{|rF|}{\card E(\F_p)}
+   \gg_{E,K}\frac{1}{v(p)\,4^r\log(2p)\log\log(2p)} .
+\]
+In particular, for each fixed $\eps>0$ the lower bound
+$\gg_{E,K,\eps}4^{-r}(\log p)^{-1-\eps}$ holds on a density-one set.
+\end{corollary}
+
+\begin{proof}
+Use the block notation of Section~\ref{sec:factorial}, without restricting
+$m$ to $I_P$. Now $(H/L)^{2r}\le 4^3$ by \eqn{eq:end}, as $r/m\le3/2$.
+Multiplying \eqn{eq:all} by $P/L^{2r}$ gives
+\[
+ \av_P\frac{P\mathcal E_r(p,H)}{L^{2r}}
+ \ll_E \frac{(C'_E r)^{2r}}{L}+4^r\log(2P)
+ \ll_{E,K}4^r\log(2P).
+\]
+Here $P/L^r\le2/L$, and the first term tends to zero uniformly.
+Divide by $4^r\log(2P)$ and sum over $m$. The mean of the sum is
+$O_{E,K}(\log\log(2P))$. By Markov's inequality the sum is at most
+$w_P\log\log(2P)$ outside a fraction $O_{E,K}(1/w_P)$ of the block
+primes. On intersecting with \eqn{eq:size}, we have $f^{2r}\gg L^{2r}$.
+The energy of $F$ is at most $\mathcal E_r(p,H)$ by inclusion.
+Cauchy--Schwarz applied to the multiplicities of the sums gives
+$|rF|\ge f^{2r}/\mathcal E_r(p,H)$. Use $\card E(\F_p)\le2p+1$,
+$p<2P$ and $w_P\le v(p)$ to obtain the claim. The density argument
+is the same as before. For the last assertion take
+$v(p)=(\log(2p))^\eps/\log\log(2p)$ for sufficiently large $p$.
+\end{proof}
+
+\paragraph{Formal verification.}
+The accompanying Lean~4 development proves the inequality in
+Theorem~\ref{thm:local}, Theorem~\ref{thm:factorial}, and the
+$m_4$ specialization with failure of the base-$16$ criterion.
+It uses the \texttt{EllipticCoverage} development accompanying
+\cite{Sul}. The sharpness examples, the general comparison of orders
+and Corollary~\ref{cor:extra} are proved here separately.
+The supplement lists the theorem names, versions and verification commands.
+
+% Bibliography entries have an external link on the number, title and URL.
+% The citation links in the text still point to the matching bibliography item.
+\definecolor{refblue}{RGB}{0,78,151}
+\hypersetup{urlcolor=refblue}
+\makeatletter
+\renewcommand{\@biblabel}[1]{%
+  \ifdefined\workurl\href{\workurl}{[#1]}\else[#1]\fi}
+\makeatother
+\newcommand{\worktitle}[1]{\href{\workurl}{#1}}
+\newcommand{\workaddress}{\par\nobreak\href{\workurl}{\textsf{\workurl}}}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{4pt}
+\small
+\def\workurl{https://arxiv.org/abs/1408.6623}
+\bibitem{ABY}
+A.~Akbary, J.~Bleaney and S.~Yazdani,
+\worktitle{On symmetries of elliptic nets and valuations of net polynomials},
+\emph{J. Number Theory} \textbf{158} (2016), 185--216.
+\workaddress
+
+\def\workurl{https://doi.org/10.1093/imrn/rnab171}
+\bibitem{BCMOS}
+F.~Barroero, L.~Capuano, L.~M\'erai, A.~Ostafe and M.~Sha,
+\href{https://arxiv.org/abs/2008.00389}{Multiplicative and linear dependence in finite fields and on elliptic curves modulo primes},
+\emph{Int. Math. Res. Not. IMRN} \textbf{2022} (2022), no.~20, 16094--16137.
+\workaddress\qquad\href{https://arxiv.org/abs/2008.00389}{\textsf{https://arxiv.org/abs/2008.00389}}
+
+\def\workurl{https://hexagonmath.org/2612.00647v1}
+\bibitem{Sul}
+D.~Sulmone (contributor),
+\worktitle{\emph{Factorial coverage and additive energy of short elliptic-curve
+intervals across primes of reduction}},
+\worktitle{Hexagon 2612.00647v1}, 7 December 2026.
+\workaddress
+\par\nobreak
+\href{https://doi.org/10.5281/zenodo.24670213}{Formalization archive\enspace
+\textsf{https://doi.org/10.5281/zenodo.24670213}}\qquad
+\href{https://github.com/sulmone/ai-research}{Source code on GitHub}
+
+\def\workurl{https://hdl.handle.net/2324/19584}
+\bibitem{SYKY}
+T.~Saito, S.~Yokoyama, T.~Kobayashi and G.~Yamamoto,
+\href{https://catalog.lib.kyushu-u.ac.jp/opac_download_md/19584/JMI2011A-9.pdf}{Some relations between Semaev's summation polynomials and Stange's
+elliptic nets}, \emph{J. Math-for-Industry} \textbf{3} (2011), part A, 89--92.
+\workaddress
+
+\def\workurl{https://eprint.iacr.org/2004/031}
+\bibitem{Semaev}
+I.~Semaev,
+\worktitle{\emph{Summation polynomials and the discrete logarithm problem on
+elliptic curves}}, Cryptology ePrint Archive,
+\worktitle{Report 2004/031}, 2004.
+\workaddress
+
+\def\workurl{https://doi.org/10.1007/978-0-387-09494-6}
+\bibitem{Sil}
+J.~H.~Silverman, \href{https://link.springer.com/book/10.1007/978-0-387-09494-6}{\emph{The Arithmetic of Elliptic Curves}}, second ed.,
+Graduate Texts in Mathematics \textbf{106}, Springer, New York, 2009.
+\workaddress
+\end{thebibliography}
+\end{document}
