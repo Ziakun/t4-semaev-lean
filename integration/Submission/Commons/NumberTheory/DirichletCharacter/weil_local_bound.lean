@@ -1,6 +1,10 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.weil_bound_poly
-import Submission.Commons.NumberTheory.DirichletCharacter.charSum_product_poly_weil
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.weil_bound_poly
+public import Submission.Commons.NumberTheory.DirichletCharacter.charSum_product_poly_weil
+
+@[expose] public section
 
 /-!
 # A local Weil bound for a product of linear factors

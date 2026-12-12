@@ -1,8 +1,12 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Submission.Work.LinnikAreas.charSum_of_moment_all_k
-import Submission.Work.LinnikAreas.moment_cubefree_all_r
-import Submission.Commons.NumberTheory.DirichletCharacter.burgess_charSum_order_of_cubefree
-import Submission.Commons.NumberTheory.DirichletCharacter.weil_bound_poly
+module
+
+public import Submission.Work.LinnikAreas.charSum_of_moment_all_k
+public import Submission.Work.LinnikAreas.moment_cubefree_all_r
+public import Submission.Commons.NumberTheory.DirichletCharacter.burgess_charSum_order_of_cubefree
+public import Submission.Commons.NumberTheory.DirichletCharacter.weil_bound_poly
+
+@[expose] public section
 
 namespace Submission.CubefreeBurgess
 

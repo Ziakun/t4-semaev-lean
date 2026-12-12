@@ -1,11 +1,15 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Tactic
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Mathlib.NumberTheory.LegendreSymbol.ZModChar
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Algebra.Group.Nat.Even
-import Mathlib.Algebra.Ring.Parity
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Algebra.Group.Nat.Even
+public import Mathlib.Algebra.Ring.Parity
+
+@[expose] public section
 
 /-!
 # Quadratic-reciprocity 8-class regrouping

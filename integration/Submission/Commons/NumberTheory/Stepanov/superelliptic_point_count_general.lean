@@ -1,6 +1,10 @@
-import Mathlib
-import Submission.Commons.NumberTheory.Stepanov.superelliptic_point_count_bound
-import Submission.Commons.NumberTheory.Stepanov.ncard_points_superelliptic
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.Stepanov.superelliptic_point_count_bound
+public import Submission.Commons.NumberTheory.Stepanov.ncard_points_superelliptic
+
+@[expose] public section
 
 /-!
 # Stepanov's elementary bound for the superelliptic curve `y ^ e = g x` (general form)

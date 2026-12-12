@@ -21,9 +21,13 @@ need and that the upstream M3 capstone blocks do not supply.
   bound at the paper's exponent), the finite form of the last step of the
   proof of `thm:main` in `sec:proofs` of `elliptic_interval_sums.tex`.
 -/
-import Mathlib.Tactic
-import Mathlib.Algebra.Order.Chebyshev
-import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Algebra.Order.Chebyshev
+public import Mathlib.Algebra.Order.Antidiag.FinsuppEquiv
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 

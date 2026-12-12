@@ -17,8 +17,12 @@ This file supplies two density-assembly tools:
   of prime-density-one sets, producing a single prime-density-one set eventually
   contained in every member.
 -/
-import EllipticCoverage.M3DensityAssembly.NaturalPrimeDensity
-import EllipticCoverage.M3DensityAssembly.DyadicDensityTransfer
+module
+
+public import EllipticCoverage.M3DensityAssembly.NaturalPrimeDensity
+public import EllipticCoverage.M3DensityAssembly.DyadicDensityTransfer
+
+@[expose] public section
 
 namespace EllipticCoverage.M3DensityAssembly
 

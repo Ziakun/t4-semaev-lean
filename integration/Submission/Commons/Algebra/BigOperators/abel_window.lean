@@ -1,5 +1,9 @@
-import Mathlib
-import Submission.Commons.Algebra.BigOperators.abel_full
+module
+
+public import Mathlib
+public import Submission.Commons.Algebra.BigOperators.abel_full
+
+@[expose] public section
 
 open Finset
 open scoped BigOperators

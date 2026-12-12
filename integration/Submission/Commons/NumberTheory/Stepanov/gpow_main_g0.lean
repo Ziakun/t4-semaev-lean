@@ -1,5 +1,9 @@
-import Mathlib
-import Submission.Commons.NumberTheory.Stepanov.gpow_mod_Xq_indep
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.Stepanov.gpow_mod_Xq_indep
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Stepanov
 

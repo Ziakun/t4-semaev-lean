@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Order.Star.Basic
-import Mathlib.Data.Nat.Factorization.Basic
+module
+
+public import Mathlib.Algebra.Order.Star.Basic
+public import Mathlib.Data.Nat.Factorization.Basic
+
+@[expose] public section
 
 open scoped BigOperators
 

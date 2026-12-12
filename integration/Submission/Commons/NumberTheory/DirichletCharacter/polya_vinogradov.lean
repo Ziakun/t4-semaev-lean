@@ -1,9 +1,13 @@
-import Mathlib
-import Submission.Commons.NumberTheory.Linnik.polyaVinogradov
-import Submission.Commons.NumberTheory.DirichletCharacter.gaussSum_normSq_eq_conductor
-import Submission.Commons.NumberTheory.Divisors.card_divisors_le_two_mul_sqrt
-import Submission.Commons.NumberTheory.DirichletCharacter.sum_filter_dvd_char_range
-import Submission.Commons.NumberTheory.DirichletCharacter.char_eq_moebius_sum
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.Linnik.polyaVinogradov
+public import Submission.Commons.NumberTheory.DirichletCharacter.gaussSum_normSq_eq_conductor
+public import Submission.Commons.NumberTheory.Divisors.card_divisors_le_two_mul_sqrt
+public import Submission.Commons.NumberTheory.DirichletCharacter.sum_filter_dvd_char_range
+public import Submission.Commons.NumberTheory.DirichletCharacter.char_eq_moebius_sum
+
+@[expose] public section
 
 open scoped BigOperators
 open Finset

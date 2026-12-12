@@ -1,8 +1,12 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.charCorrelation_global_sharp_aux
-import Submission.Commons.NumberTheory.DirichletCharacter.split_sum6
-import Submission.Commons.NumberTheory.DirichletCharacter.charCorrelation6_primeMod_good
-import Submission.Commons.NumberTheory.DirichletCharacter.charCorrelation6_primeSq
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.charCorrelation_global_sharp_aux
+public import Submission.Commons.NumberTheory.DirichletCharacter.split_sum6
+public import Submission.Commons.NumberTheory.DirichletCharacter.charCorrelation6_primeMod_good
+public import Submission.Commons.NumberTheory.DirichletCharacter.charCorrelation6_primeSq
+
+@[expose] public section
 
 open scoped BigOperators
 

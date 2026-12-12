@@ -1,5 +1,9 @@
-import Mathlib
-import Submission.Work.LinnikAreas.CorrAllR.Defs
+module
+
+public import Mathlib
+public import Submission.Work.LinnikAreas.CorrAllR.Defs
+
+@[expose] public section
 
 namespace Work.LinnikAreas.CorrAllR
 

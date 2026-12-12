@@ -23,11 +23,15 @@ The two central aggregation steps are
 
 -/
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Nat.Factorial.DoubleFactorial
-import Mathlib.Combinatorics.Enumerative.Bell
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Nat.Factorial.DoubleFactorial
+public import Mathlib.Combinatorics.Enumerative.Bell
+
+@[expose] public section
 
 open Finset
 open scoped BigOperators

@@ -1,5 +1,9 @@
-import Mathlib
-import Submission.Commons.Combinatorics.Counting.card_fun_image_card_le
+module
+
+public import Mathlib
+public import Submission.Commons.Combinatorics.Counting.card_fun_image_card_le
+
+@[expose] public section
 
 namespace Commons.Combinatorics.Counting
 

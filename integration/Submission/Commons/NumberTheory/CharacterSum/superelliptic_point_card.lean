@@ -1,10 +1,14 @@
-import Mathlib.Data.Complex.Basic
-import Mathlib.NumberTheory.MulChar.Basic
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.RingTheory.RegularLocalRing.Defs
-import Mathlib.RingTheory.SimpleRing.Principal
-import Submission.Commons.FieldTheory.Finite.card_pow_fiber_eq_units_fiber
+module
+
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.NumberTheory.MulChar.Basic
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.IntegralDomain
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Submission.Commons.FieldTheory.Finite.card_pow_fiber_eq_units_fiber
+
+@[expose] public section
 
 open scoped BigOperators
 open Polynomial

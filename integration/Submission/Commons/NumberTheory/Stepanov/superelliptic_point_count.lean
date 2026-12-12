@@ -1,6 +1,10 @@
-import Mathlib
-import Submission.Commons.NumberTheory.Stepanov.superelliptic_point_count_general
-import Submission.Commons.NumberTheory.Stepanov.not_const_mul_pow_of_irreducible
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.Stepanov.superelliptic_point_count_general
+public import Submission.Commons.NumberTheory.Stepanov.not_const_mul_pow_of_irreducible
+
+@[expose] public section
 
 open Polynomial
 

@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Order.Ring.Star
-import Submission.Commons.NumberTheory.Chebyshev.lcmUpto_dvd_of_le
+module
+
+public import Mathlib.Algebra.Order.Ring.Star
+public import Submission.Commons.NumberTheory.Chebyshev.lcmUpto_dvd_of_le
+
+@[expose] public section
 
 set_option maxRecDepth 10000000
 set_option maxHeartbeats 0

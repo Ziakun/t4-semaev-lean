@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Tactic
-import Mathlib.Algebra.Polynomial.Roots
-import EllipticCoverage.M2PlanarCubicDet.BezoutCount
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Algebra.Polynomial.Roots
+public import EllipticCoverage.M2PlanarCubicDet.BezoutCount
+
+@[expose] public section
 
 /-!
 # Basis B: index combinatorics and arithmetic constants

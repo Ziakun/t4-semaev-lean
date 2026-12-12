@@ -25,7 +25,11 @@ The file proves
   block tends to zero (with explicit control of the block prime counts), then
   the bad set has prime density zero.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace EllipticCoverage.M3DensityAssembly
 

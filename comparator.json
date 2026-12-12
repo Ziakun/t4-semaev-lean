@@ -1,0 +1,28 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "T4.Palomar.valuationBound",
+    "T4.Palomar.factorialAsymptotic",
+    "T4.Palomar.lambertSpecialization"
+  ],
+  "definition_names": [
+    "EllipticCoverage.M4Core.IsGoodPrime",
+    "EllipticCoverage.M3HasseChebyshev.shortWeierstrass",
+    "EllipticCoverage.M4Core.shortWeierstrassMod",
+    "EllipticCoverage.M4Core.instFintypePoint",
+    "EllipticCoverage.M1TwoTorsionSemaev.S3",
+    "EllipticCoverage.M1SemaevSn.Sn",
+    "EllipticCoverage.M1SemaevEval.pointEval",
+    "T4.Weighted.zeroLifts",
+    "EllipticCoverage.M3DensityAssembly.HasPrimeDensityOne",
+    "EllipticCoverage.M4Core.dilatedIntervalPoints",
+    "EllipticCoverage.Composition.mF",
+    "EllipticCoverage.M1FactorialWords.mSumset",
+    "EllipticCoverage.M4Core.uniqueWordFraction",
+    "EllipticCoverage.M4Collisions.uniqueMultisetTargetFraction",
+    "IntervalSums.SharpLambertThreshold4.positiveLambertW",
+    "IntervalSums.SharpLambertThreshold4.order"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}

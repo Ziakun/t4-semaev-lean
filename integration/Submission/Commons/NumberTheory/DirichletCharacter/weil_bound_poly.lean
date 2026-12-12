@@ -1,7 +1,11 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.irreducible_power_reduction
-import Submission.Commons.NumberTheory.Stepanov.superelliptic_point_count
-import Submission.Commons.NumberTheory.DirichletCharacter.weil_bound_of_point_count
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.irreducible_power_reduction
+public import Submission.Commons.NumberTheory.Stepanov.superelliptic_point_count
+public import Submission.Commons.NumberTheory.DirichletCharacter.weil_bound_of_point_count
+
+@[expose] public section
 
 namespace Commons.NumberTheory.DirichletCharacter
 

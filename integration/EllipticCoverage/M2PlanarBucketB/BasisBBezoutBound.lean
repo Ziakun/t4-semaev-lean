@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Tactic
-import EllipticCoverage.M2PlanarBucketB.BezoutBasisB
+module
+
+public import Mathlib.Tactic
+public import EllipticCoverage.M2PlanarBucketB.BezoutBasisB
+
+@[expose] public section
 
 /-!
 # Basis B: reduced normal form and Bezout bound

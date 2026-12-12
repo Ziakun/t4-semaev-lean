@@ -1,5 +1,9 @@
-import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
-import Mathlib.RingTheory.SimpleRing.Principal
+module
+
+public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 namespace Commons.FieldTheory.PrimitiveRoot
 

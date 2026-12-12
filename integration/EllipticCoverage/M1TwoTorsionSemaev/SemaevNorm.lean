@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib
-import EllipticCoverage.M1TwoTorsionSemaev.TwoTorsionChord
+module
+
+public import Mathlib
+public import EllipticCoverage.M1TwoTorsionSemaev.TwoTorsionChord
+
+@[expose] public section
 
 /-!
 # Semaev `S_3`, coefficient norms, and height recurrences

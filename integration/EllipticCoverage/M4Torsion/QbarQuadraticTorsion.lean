@@ -3,24 +3,29 @@
 Copyright (c) 2026 The EllipticCoverage contributors.
 Released under Apache-2.0 license.
 -/
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
-import EllipticCoverage.M2GoodRedTorsion.GoodReductionTorsion
-import EllipticCoverage.M2GoodRedTorsion.GaloisBlocks
-import Mathlib.Data.Fintype.Option
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.GroupTheory.OrderOfElement
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.Divisibility.Basic
-import Mathlib.RingTheory.DedekindDomain.AdicValuation
-import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Torsion.Structure
-import Mathlib.RingTheory.Ideal.Norm.AbsNorm
-import Mathlib.NumberTheory.NumberField.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
-import Mathlib.RingTheory.Localization.AtPrime.Basic
-import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
-import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+module
+
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.GoodReduction
+public import EllipticCoverage.M2GoodRedTorsion.GoodReductionTorsion
+public import EllipticCoverage.M2GoodRedTorsion.GaloisBlocks
+public import Mathlib.Data.Fintype.Option
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.GroupTheory.OrderOfElement
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Algebra.Divisibility.Basic
+public import Mathlib.Algebra.CharZero.Infinite
+public import Mathlib.RingTheory.DedekindDomain.AdicValuation
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.MulByInt.Torsion.Structure
+public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
+public import Mathlib.NumberTheory.NumberField.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+public import Mathlib.RingTheory.Localization.AtPrime.Basic
+public import Mathlib.RingTheory.LocalRing.ResidueField.Ideal
+public import Mathlib.RingTheory.Ideal.Quotient.HasFiniteQuotients.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 open IsDedekindDomain WeierstrassCurve.Affine.Point IsLocalRing IntermediateField Polynomial
@@ -50,7 +55,9 @@ lemma xcoord_some (W : Affine K) {x y : K} (h : W.Nonsingular x y) :
 
 lemma xcoord_eq_xCoord (W : Affine K) (P : W.Point) :
     xcoord W P = P.xCoord := by
-  cases P <;> rfl
+  cases P with
+  | zero => exact (xcoord_zero W).trans Point.xCoord_zero.symm
+  | some x y h => exact (xcoord_some W h).trans (Point.xCoord_some h).symm
 
 lemma exists_int_lt_of_withTop_lt_zero {a : WithTop ℤ} (h : a < 0) :
     ∃ z : ℤ, z < 0 ∧ a = (z : WithTop ℤ) := by
@@ -308,11 +315,10 @@ lemma yCoord_nonneg_of_two_power_torsion
   have hx := xcoord_nonneg_of_two_power_torsion W h1 h2 h3 v hv2 hA hB P m hm
   cases P with
   | zero =>
-      change (0 : WithTop ℤ) ≤ v (0 : K)
-      rw [v.map_zero]
+      rw [← Point.zero_def, Point.yCoord_zero, v.map_zero]
       exact le_top
   | some x y hns =>
-      change (0 : WithTop ℤ) ≤ v y
+      rw [Point.yCoord_some hns]
       have hx' : (0 : WithTop ℤ) ≤ v x := hx
       have heq : y ^ 2 = x ^ 3 + W.a₄ * x + W.a₆ := by
         have heq0 := hns.left

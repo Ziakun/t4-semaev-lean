@@ -1,5 +1,9 @@
-import Mathlib.RingTheory.Polynomial.Content
-import Mathlib.RingTheory.SimpleRing.Principal
+module
+
+public import Mathlib.RingTheory.Polynomial.Content
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 namespace Commons.Algebra.Polynomial
 

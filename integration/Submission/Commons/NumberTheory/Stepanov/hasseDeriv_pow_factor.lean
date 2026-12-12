@@ -1,5 +1,9 @@
-import Mathlib.RingTheory.SimpleRing.Principal
-import Submission.Commons.Algebra.Polynomial.hasseDeriv_mul_pow_degree
+module
+
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Submission.Commons.Algebra.Polynomial.hasseDeriv_mul_pow_degree
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Stepanov
 

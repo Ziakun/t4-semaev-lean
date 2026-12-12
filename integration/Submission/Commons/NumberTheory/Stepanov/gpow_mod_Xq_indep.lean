@@ -1,7 +1,11 @@
-import Mathlib
-import Submission.Commons.FieldTheory.PrimitiveRoot.exists_isPrimitiveRoot_of_dvd_card_sub_one
-import Submission.Commons.FieldTheory.Kummer.exists_prime_pow_of_irreducible_dvd_X_pow_sub_C
-import Submission.Commons.FieldTheory.PolyFraction.exists_const_mul_pow_of_pow_eq_div
+module
+
+public import Mathlib
+public import Submission.Commons.FieldTheory.PrimitiveRoot.exists_isPrimitiveRoot_of_dvd_card_sub_one
+public import Submission.Commons.FieldTheory.Kummer.exists_prime_pow_of_irreducible_dvd_X_pow_sub_C
+public import Submission.Commons.FieldTheory.PolyFraction.exists_const_mul_pow_of_pow_eq_div
+
+@[expose] public section
 
 open Polynomial
 

@@ -1,6 +1,10 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.burgess_moment_squarefree_r2
-import Submission.Commons.NumberTheory.DirichletCharacter.primitive_factor_coprime
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.burgess_moment_squarefree_r2
+public import Submission.Commons.NumberTheory.DirichletCharacter.primitive_factor_coprime
+
+@[expose] public section
 
 open scoped BigOperators
 

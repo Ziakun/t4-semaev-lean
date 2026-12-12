@@ -1,10 +1,14 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.NumberTheory.Bertrand
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import EllipticCoverage.M2PlanarCubicDet.BezoutCount
-import EllipticCoverage.M2PlanarBucketUncond.SymmetricHensel
+module
+
+public import Mathlib.NumberTheory.Bertrand
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import EllipticCoverage.M2PlanarCubicDet.BezoutCount
+public import EllipticCoverage.M2PlanarBucketUncond.SymmetricHensel
+
+@[expose] public section
 
 /-!
 # Good primes and the unconditional planar bucket bound

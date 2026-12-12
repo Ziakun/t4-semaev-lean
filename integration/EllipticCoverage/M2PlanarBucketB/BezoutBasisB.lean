@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Tactic
-import EllipticCoverage.M2PlanarBucketB.BasisBAndBezout
+module
+
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Tactic
+public import EllipticCoverage.M2PlanarBucketB.BasisBAndBezout
+
+@[expose] public section
 
 /-!
 # Basis B: reduced forms and non-vanishing

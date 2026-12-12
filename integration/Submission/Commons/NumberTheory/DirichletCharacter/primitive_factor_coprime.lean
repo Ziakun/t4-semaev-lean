@@ -1,5 +1,9 @@
-import Mathlib.Data.Complex.Basic
-import Mathlib.NumberTheory.DirichletCharacter.Basic
+module
+
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.NumberTheory.DirichletCharacter.Basic
+
+@[expose] public section
 
 /-!
 # Factorisation of a primitive Dirichlet character over a coprime factorisation

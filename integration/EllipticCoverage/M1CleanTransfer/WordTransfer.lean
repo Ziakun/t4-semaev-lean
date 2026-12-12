@@ -1,5 +1,9 @@
 -- SPDX-License-Identifier: Apache-2.0
-import EllipticCoverage.M1FactorialWords.CleanWords
+module
+
+public import EllipticCoverage.M1FactorialWords.CleanWords
+
+@[expose] public section
 
 /-!
 # Clean-word transfer bounds

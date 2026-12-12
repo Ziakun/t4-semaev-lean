@@ -1,96 +1,125 @@
-# Formal verification of the valuation bound and the factorial theorem
+# Counting zero sums on elliptic curves by valuations of Semaev polynomials
 
-The main compilation unit is [T4Complete.lean](T4Complete.lean). The full
-statements can be inspected with [T4Audit.lean](T4Audit.lean). The audit
-prints the definitions of the counted lifts and the Lambert order, checks
-three theorem types, and requests the axiom dependencies of 20 declarations.
+Lean formalization of three results from the manuscript by **Oleg Ziakun**.
+The local valuation bound supplies the collision estimate for the factorial
+theorem. The Lambert specialization then applies that theorem at an explicit
+order. `T4Complete` is the public import for the complete development.
 
-| Declaration | Statement |
-| --- | --- |
-| `T4.Geometric.semaev_V2` | For a good prime, at least three abscissas and a nonzero Semaev value, the number of actual ordered zero-sum lifts is at most twice the valuation. Expand `T4.Weighted.V2` and `T4.Weighted.zeroLifts`. |
-| `T4.Final.theorem_factorial_unconditional_good_primes4` | A common density-one set of good primes works for the factorial criterion with base four and for the order one lower on the same interval. |
-| `T4.Final.theorem_lambert4_unconditional` | The explicit Lambert order has the stated asymptotics and uniqueness. The base-sixteen test at that order eventually fails for every diverging reserve. |
+## Results
 
-The scope of the formal claim is given by these declarations. Numerical
-examples, historical comparisons, and further paper deductions outside
-these statements must be checked separately. The factor two in the local
-bound and the base four in the sufficient condition are different quantities.
+| Manuscript | Proof declaration | Compared declaration |
+| --- | --- | --- |
+| Theorem 1, inequality (1) | `T4.Geometric.semaev_V2` | `T4.Palomar.valuationBound` |
+| Theorem 3 | `T4.Final.theorem_factorial_unconditional_good_primes4` | `T4.Palomar.factorialAsymptotic` |
+| Corollary 7, Lambert specialization and failure of the base-sixteen criterion | `T4.Final.theorem_lambert4_unconditional` | `T4.Palomar.lambertSpecialization` |
 
-## Reproduce on Linux x86-64
+**Local bound.** For integral curve coefficients and any good prime `p > 3`,
+consider `n ≥ 3` prescribed integer abscissas `x` and their nonzero Semaev value
+`N = Sₙ(x; A, B)`. The number of ordered affine tuples with those residue
+abscissas and sum zero is at most `2 · ordₚ(|N|)`. The count allows repeated
+abscissas. A point with ordinate zero is counted once in a given slot.
+`S₃` has leading coefficient `(x₁ − x₂)²` in the third abscissa. The higher
+polynomials use fixed-degree Sylvester resultants over the integral
+multivariate coefficient ring, eliminating the intermediate abscissa before
+substituting `x`, `A` and `B`.
 
-Use Python 3.11 or newer, curl, GNU tar, zstd and a standard Linux build
-environment. The full run requires network access to the Lean release,
-GitHub source archives and the Mathlib cache. Allow ample disk space
-for an unpacked Lean distribution, Mathlib and compiled dependencies.
-The extracted environment can exceed 12 GiB. The archive contains source
-code only. Run the following commands from this directory.
+In the local proof, p-adic lifts have distinct signed sums. The reduction of
+the lifts gives a fibre count, and a Galois orbit estimate cancels the factor
+from redundant sign choices on points of order two. A root-valuation bound
+then controls the count by the valuation of the original specialization.
 
-```sh
-python3 reproduce.py --check-only
-python3 reproduce.py ../t4-build --jobs 1
-```
+**Factorial theorem.** Given `K > 0` and any reserve `v(p) → ∞`, the proof
+chooses one set of good primes of relative natural density one before the
+error tolerance is specified. The integer order `m` ranges from `2` to
+`K log log p`. Let `F` consist of the affine points above the interval from
+`1` to `⌊p^(1/m)⌋`. Under `m! ≥ v(p) 4^m log(2p)`, the cardinality of `mF`
+is asymptotic both to `|F|^m/m!` and to `p/m!`. Both uniqueness fractions
+tend to one, one among size-`m` multisets and one among represented targets.
+For order `r = m − 1` on the same interval, the asymptotic to `|F|^r/r!`
+and both uniqueness conclusions hold throughout the entire stated range
+of `m`. The reserve may be nonmonotone.
 
-Choose an unused output directory. The first command checks the local
-inventory offline, including all 823 prerequisite files. The second command
-performs the following steps.
+**Lambert specialization.** With `Λ = log log p`, the chosen order is the
+ceiling of `Λ / W₀(Λ/(4e))`, where `W₀` is the nonnegative inverse of
+`w ↦ w exp w`. Lean uses `m(0) = m(1) = m(2) = 2` to make the definition total.
+The factorial and uniqueness conclusions hold at that order and one order
+lower on the same interval and density-one set. At the rounded order, for
+every reserve tending to infinity along the naturals, the criterion with
+`16^m` eventually fails.
 
-1. Verify the local source hashes. Extract the pinned Mathlib archive and
-   the eight package archives in its manifest. Verify the SHA-256 of each
-   archive before extraction. Extract the official Lean 4.35.0 release.
-2. Read the local Lake path manifest, build the cache client and obtain the
-   official Mathlib cache. The version pins are in [versions.json](versions.json).
-3. Build the source dependencies of the main file using Lake. This is the
-   expensive step. Follow its progress in `../t4-build/prerequisites.log`.
-   The default of one Lean thread limits memory use. More threads are
-   available via `--jobs`.
-4. Run [verify.py](verify.py) to compile the main file and audit from
-   source with `autoImplicit=false`, `warningAsError=true` and
-   `maxRecDepth=4000`. Check the reported axiom lists and run
-   `leanchecker --verbose T4Complete` to replay the new declarations
-   against the imported environment.
+The coefficient two controls the local count. The base four occurs in a
+sufficient global condition. The manuscript proves sharpness of the local
+coefficient with explicit examples, a divisibility consequence in Corollary 2,
+the unrestricted estimate (8) in Proposition 6, the broader comparisons and
+rounded-order difference in Corollary 7, and Corollary 8. The table defines
+the scope of this submission. The optimal global exponential base remains open.
 
-The final command should print `PASS 20 axiom checks`. Inspect
-`../t4-build/verification/receipt.json` for the exit codes and source
-digests. Read `T4Audit.log` in that directory for the expanded definitions,
-theorem signatures and axiom lists. The permitted axiom set consists of
-`propext`, `Classical.choice` and `Quot.sound`. A successful audit concerns
-the checked Lean statements. Interpreting their correspondence with the
-paper remains a mathematical review task.
+## Reproduction
 
-## Additional modes
-
-To validate only the dependency sources, use a different output directory.
-A directory supplied with `--downloads` may contain the archives named in
-[versions.json](versions.json). Missing archives are fetched on demand.
-This mode skips Lean installation, compilation and kernel checking.
-
-```sh
-python3 reproduce.py ../t4-sources --sources-only --downloads ../downloads
-```
-
-To repeat just the last stage after a successful prerequisite build, point
-`--base` at a directory containing `runtime/mathlib4`,
-`runtime/lean-4.35.0-linux` and `integration` with its Lake build outputs.
+Use Linux with a working `bwrap`, Lean **4.35.0** at
+`eb6cafb7290e8bd5f2937522d8d804f58f02bafc` and the Mathlib revision
+`56a005855ea17e0b0958f73ec801ae140b0a1679`. Lake resolves the exact Git
+revisions recorded in `lake-manifest.json`. The Mathlib cache provides
+compiled Mathlib objects. The project build compiles the bundled prerequisites
+and T4 from source in a fresh checkout. Allow ample disk space for Lean,
+Mathlib, and the project build. Python 3 and Ruby run the verification scripts.
 
 ```sh
-python3 reproduce.py ../t4-repeat --base ../t4-build --jobs 2
+python3 scripts/check-lean-sources.py
+lake exe cache get
+lake build
+lake build Challenge Solution
+ruby scripts/validate-formalization.rb
+lake env lean T4Audit.lean > /tmp/t4-axioms.log
+python3 scripts/checkAxioms.py /tmp/t4-axioms.log
+python3 scripts/checkStatementAgreement.py
+LEAN_NUM_THREADS=2 lake env leanchecker --verbose T4 T4Complete Solution
+./scripts/verify-comparator.sh
 ```
 
-This mode verifies that the required source files match the supplied
-inventory and assumes the existing prerequisite binaries correspond to
-them. Its logs and receipt go directly into `../t4-repeat`. Neither mode
-rebuilds the Lean compiler or every Mathlib module from source.
+`Challenge.lean` imports only Mathlib and contains three deliberate proof
+holes. `Solution.lean` imports the full proof project. The axiom audit
+covers twenty original declarations and the three public statements.
+The definition audit checks equality of the independent definitions with the
+implementation in Lean. Comparator checks the exported theorem statements and
+the types of the definitions explicitly listed in `comparator.json`. The
+Comparator script uses the project's Lean toolchain and the upstream sandbox.
+Its independent kernel checks are distinct from `leanchecker`.
+Local verification establishes properties of the tested Lean declarations.
+Palomar registration and mathematical peer review are separate processes.
 
-## Attribution and configuration
+To reproduce the original single-unit version, check out `t4-source-v1` in a
+separate checkout. Follow that revision's README and run its `reproduce.py`
+with an unused output directory outside the checkout. The tag preserves the
+entire original formal source tree, including its version and hash inventory.
 
-[NOTICE](NOTICE) lists the four source repositories, revisions, adaptations
-and license files. [sources.tsv](provenance/sources.tsv) maps each imported
-project module to its upstream file or to a local re-export. The two
-compatibility patches are already reflected in the sources. The archived
-configuration uses a local path manifest. No `lake update` is needed.
-Mathlib is pinned at `56a005855ea17e0b0958f73ec801ae140b0a1679`.
+## Verification status
 
-The older base-sixteen names within the combined file identify intermediate
-estimates. All required proofs beyond the imported project modules are
-included in the main compilation unit. The source tree requires no separate
-base-sixteen proof archive.
+The modular build covers the full T4 proof and the three public statements.
+The Lean audit reports only `propext`, `Classical.choice` and `Quot.sound` for
+the three public statements. The definition audit checks the sixteen entries
+listed in `comparator.json`, including the two independently elaborated
+versions of the Semaev recursion. Use the reproduction commands to check the
+exact revision selected for submission and obtain the kernel verdicts.
+
+## Provenance
+
+T4 adapts the interval-sum development by Diana Sulmone at the exact
+commit listed in [NOTICE](NOTICE). The adaptation uses the valuation bound
+in the dyadic collision argument, keeps the two endpoint floors in the tail
+estimate, and replaces the previously published base-64 criterion by a base-four
+criterion. Sulmone's earlier theorem also includes the order-one-lower case.
+[EllipticCoverage paper](https://hexagonmath.org/2612.00647v1)
+
+[NOTICE](NOTICE) and [provenance](provenance/) retain the licences and source
+credits for EllipticCoverage, CCDN, Tau Ceti and the Burgess development.
+The [port record](provenance/patches/modulePort.md) maps the original sections
+to the new modules. The Lean source is under [Apache-2.0](LICENSE).
+OpenAI ChatGPT assisted with mathematics, proof engineering and drafting.
+OpenAI Codex prepared and checked the module port and submission files.
+
+The submission layout follows PalomarTemplate
+`2891de4c48955af824969a263d31b25e7a9a1406`, PalomarPolicy
+`948d98a183daabdf3936c9524d3900ebe896d790` and the toolchain requirements
+from PalomarSubmission `e54accd4d2753bddebc7a485cad6f6ca73ec6df5`.
+[Submission instructions](https://palomar-registry.org/how-to-submit)

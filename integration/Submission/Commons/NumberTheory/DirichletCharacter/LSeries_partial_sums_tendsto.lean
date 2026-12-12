@@ -1,8 +1,12 @@
-import Mathlib.NumberTheory.LSeries.DirichletContinuation
-import Mathlib.RingTheory.Etale.Weakly
-import Mathlib.RingTheory.Flat.TorsionFree
-import Mathlib.RingTheory.TotallySplit
-import Submission.Commons.NumberTheory.DirichletCharacter.partial_sum_bound
+module
+
+public import Mathlib.NumberTheory.LSeries.DirichletContinuation
+public import Mathlib.RingTheory.Etale.Weakly
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Mathlib.RingTheory.TotallySplit
+public import Submission.Commons.NumberTheory.DirichletCharacter.partial_sum_bound
+
+@[expose] public section
 
 open scoped BigOperators
 open Complex Filter

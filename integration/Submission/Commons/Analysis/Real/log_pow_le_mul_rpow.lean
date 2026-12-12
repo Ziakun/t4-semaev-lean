@@ -1,5 +1,9 @@
-import Mathlib
-import Submission.Commons.Analysis.ExpLog.log_le_rpow_div
+module
+
+public import Mathlib
+public import Submission.Commons.Analysis.ExpLog.log_le_rpow_div
+
+@[expose] public section
 
 namespace Commons.Analysis.Real
 

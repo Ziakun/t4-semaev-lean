@@ -1,5 +1,9 @@
-import Mathlib.NumberTheory.Chebyshev
-import Submission.Commons.NumberTheory.Chebyshev.lcmUpto_le_three_pow
+module
+
+public import Mathlib.NumberTheory.Chebyshev
+public import Submission.Commons.NumberTheory.Chebyshev.lcmUpto_le_three_pow
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Chebyshev
 

@@ -1,5 +1,9 @@
-import Mathlib
-import Submission.Commons.NumberTheory.CharacterSum.weil_bound_of_point_count
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.CharacterSum.weil_bound_of_point_count
+
+@[expose] public section
 
 open Polynomial
 

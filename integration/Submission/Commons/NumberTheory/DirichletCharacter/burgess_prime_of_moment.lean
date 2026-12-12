@@ -1,11 +1,15 @@
-import Mathlib
-import Submission.Commons.NumberTheory.CharacterSum.card_floor_close_offdiag
-import Submission.Commons.NumberTheory.CharacterSum.card_floor_close_diag
-import Submission.Commons.Analysis.MeanInequalities.sum_mul_pow_le
-import Submission.Commons.Analysis.MeanInequalities.sum_mul_sq_le
-import Submission.Commons.NumberTheory.Auxiliary.ediv_add_sub_ediv_le
-import Submission.Commons.NumberTheory.DirichletCharacter.charSum_range_le_polyaVinogradov
-import Submission.Commons.Analysis.Real.log_pow_le_mul_rpow
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.CharacterSum.card_floor_close_offdiag
+public import Submission.Commons.NumberTheory.CharacterSum.card_floor_close_diag
+public import Submission.Commons.Analysis.MeanInequalities.sum_mul_pow_le
+public import Submission.Commons.Analysis.MeanInequalities.sum_mul_sq_le
+public import Submission.Commons.NumberTheory.Auxiliary.ediv_add_sub_ediv_le
+public import Submission.Commons.NumberTheory.DirichletCharacter.charSum_range_le_polyaVinogradov
+public import Submission.Commons.Analysis.Real.log_pow_le_mul_rpow
+
+@[expose] public section
 
 set_option maxHeartbeats 8000000
 

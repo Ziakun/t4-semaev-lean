@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Analysis.Fourier.ZMod
-import Mathlib.NumberTheory.DirichletCharacter.GaussSum
-import Mathlib.NumberTheory.MulChar.Lemmas
+module
+
+public import Mathlib.Analysis.Fourier.ZMod
+public import Mathlib.NumberTheory.DirichletCharacter.GaussSum
+public import Mathlib.NumberTheory.MulChar.Lemmas
+
+@[expose] public section
 
 /-!
 # Gauss-sum modulus and elementary period cancellation

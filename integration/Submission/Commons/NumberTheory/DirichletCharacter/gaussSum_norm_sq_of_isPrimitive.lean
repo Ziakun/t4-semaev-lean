@@ -1,4 +1,9 @@
-import Mathlib.Analysis.Fourier.ZMod
+module
+
+public import Mathlib.Analysis.Fourier.ZMod
+public import Mathlib.NumberTheory.MulChar.Lemmas
+
+@[expose] public section
 
 open Complex DirichletCharacter
 open scoped Real

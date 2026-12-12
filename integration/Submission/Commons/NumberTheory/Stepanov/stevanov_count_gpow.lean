@@ -1,6 +1,10 @@
-import Mathlib
-import Submission.Commons.NumberTheory.Stepanov.stepanov_bound_general
-import Submission.Commons.NumberTheory.Stepanov.hasseDeriv_pow_factor
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.Stepanov.stepanov_bound_general
+public import Submission.Commons.NumberTheory.Stepanov.hasseDeriv_pow_factor
+
+@[expose] public section
 
 /-!
 # The general-`e` Stepanov counting lemma (with a witness), `R = ∑_r A_r(X,X^q) g^(r·k)`

@@ -1,12 +1,16 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Analysis.Complex.Basic
-import Mathlib.Data.Nat.Factors
-import Mathlib.Data.Nat.ModEq
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.Data.ZMod.Units
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.NumberTheory.DirichletCharacter.Basic
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+module
+
+public import Mathlib.Analysis.Complex.Basic
+public import Mathlib.Data.Nat.Factors
+public import Mathlib.Data.Nat.ModEq
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.Data.ZMod.Units
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.NumberTheory.DirichletCharacter.Basic
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+
+@[expose] public section
 
 /-!
 # The Jacobi character is a primitive quadratic character

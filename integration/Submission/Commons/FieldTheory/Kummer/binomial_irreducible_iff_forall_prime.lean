@@ -1,6 +1,10 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.irreducible_power_reduction
-import Submission.Commons.FieldTheory.Polynomial.not_exists_pow_of_irreducible
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.irreducible_power_reduction
+public import Submission.Commons.FieldTheory.Polynomial.not_exists_pow_of_irreducible
+
+@[expose] public section
 
 namespace Commons.FieldTheory.Kummer
 

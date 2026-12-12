@@ -1,6 +1,10 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletSeries.omega_euler_product
-import Submission.Commons.NumberTheory.DivisorBound.card_divisors_le_rpow
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletSeries.omega_euler_product
+public import Submission.Commons.NumberTheory.DivisorBound.card_divisors_le_rpow
+
+@[expose] public section
 
 namespace Work.LinnikAreas.CorrAllR
 

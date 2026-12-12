@@ -1,8 +1,12 @@
-import Mathlib.FieldTheory.KummerPolynomial
-import Mathlib.RingTheory.DedekindDomain.Basic
-import Mathlib.RingTheory.Polynomial.GaussLemma
-import Mathlib.RingTheory.Polynomial.IsIntegral
-import Mathlib.RingTheory.SimpleRing.Principal
+module
+
+public import Mathlib.FieldTheory.KummerPolynomial
+public import Mathlib.RingTheory.DedekindDomain.Basic
+public import Mathlib.RingTheory.Polynomial.GaussLemma
+public import Mathlib.RingTheory.Polynomial.IsIntegral
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Stepanov
 

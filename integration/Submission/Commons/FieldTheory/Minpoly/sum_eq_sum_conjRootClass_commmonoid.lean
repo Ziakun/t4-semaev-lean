@@ -1,4 +1,8 @@
-import Mathlib.FieldTheory.Minpoly.ConjRootClass
+module
+
+public import Mathlib.FieldTheory.Minpoly.ConjRootClass
+
+@[expose] public section
 
 namespace Commons.FieldTheory.Minpoly
 

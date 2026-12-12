@@ -1,7 +1,11 @@
-import Mathlib
-import Submission.Commons.NumberTheory.ZMod.card_ker_unitsMap_prime_pow
-import Submission.Commons.NumberTheory.Nat.prod_primeFactors_filter_factorization_mul_prime_pow
-import Submission.Commons.NumberTheory.DirichletCharacter.primitive_factor_coprime_order
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.ZMod.card_ker_unitsMap_prime_pow
+public import Submission.Commons.NumberTheory.Nat.prod_primeFactors_filter_factorization_mul_prime_pow
+public import Submission.Commons.NumberTheory.DirichletCharacter.primitive_factor_coprime_order
+
+@[expose] public section
 
 
 open DirichletCharacter MulChar

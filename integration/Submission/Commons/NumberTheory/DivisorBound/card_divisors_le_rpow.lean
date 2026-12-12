@@ -1,5 +1,9 @@
-import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
-import Mathlib.NumberTheory.ArithmeticFunction.Misc
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
+public import Mathlib.NumberTheory.ArithmeticFunction.Misc
+
+@[expose] public section
 
 namespace Commons.NumberTheory.DivisorBound
 

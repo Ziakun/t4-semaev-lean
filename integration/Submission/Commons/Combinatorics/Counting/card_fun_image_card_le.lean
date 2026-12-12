@@ -1,5 +1,9 @@
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fintype.BigOperators
+module
+
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Fintype.BigOperators
+
+@[expose] public section
 
 open Finset
 

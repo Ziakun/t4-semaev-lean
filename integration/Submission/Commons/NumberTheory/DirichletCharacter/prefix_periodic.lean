@@ -1,6 +1,10 @@
-import Mathlib.Data.Complex.Basic
-import Mathlib.NumberTheory.DirichletCharacter.Basic
-import Mathlib.RingTheory.SimpleRing.Principal
+module
+
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.NumberTheory.DirichletCharacter.Basic
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 open scoped BigOperators
 set_option autoImplicit false

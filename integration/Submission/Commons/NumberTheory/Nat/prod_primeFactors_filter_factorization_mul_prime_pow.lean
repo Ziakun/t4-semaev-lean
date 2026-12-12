@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Order.Star.Basic
-import Mathlib.Data.Nat.Factorization.Basic
-import Submission.Commons.Data.Nat.mul_factorization_of_dvd_left
+module
+
+public import Mathlib.Algebra.Order.Star.Basic
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Submission.Commons.Data.Nat.mul_factorization_of_dvd_left
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Nat
 

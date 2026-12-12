@@ -1,5 +1,9 @@
-import Mathlib.RingTheory.SimpleRing.Principal
-import Submission.Commons.NumberTheory.DirichletCharacter.gaussSum_norm_sq_of_isPrimitive
+module
+
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Submission.Commons.NumberTheory.DirichletCharacter.gaussSum_norm_sq_of_isPrimitive
+
+@[expose] public section
 
 /-!
 # The squared norm of the Gauss sum of an arbitrary Dirichlet character

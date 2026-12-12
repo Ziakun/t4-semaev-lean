@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Polynomial.HasseDeriv
-import Mathlib.Data.Nat.Choose.Lucas
+module
+
+public import Mathlib.Algebra.Polynomial.HasseDeriv
+public import Mathlib.Data.Nat.Choose.Lucas
+
+@[expose] public section
 
 set_option linter.style.haveILetI false
 

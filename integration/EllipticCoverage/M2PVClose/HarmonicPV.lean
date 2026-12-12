@@ -1,10 +1,14 @@
 -- SPDX-License-Identifier: Apache-2.0
-import EllipticCoverage.M2PolyaVinogradov.PolyaVinogradov
-import Mathlib.Algebra.Field.GeomSum
-import Mathlib.Analysis.Complex.Trigonometric
-import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import EllipticCoverage.M2PolyaVinogradov.PolyaVinogradov
+public import Mathlib.Algebra.Field.GeomSum
+public import Mathlib.Analysis.Complex.Trigonometric
+public import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 /-!
 # The full Polya--Vinogradov bound

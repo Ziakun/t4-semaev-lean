@@ -1,6 +1,10 @@
-import Mathlib.Analysis.SpecialFunctions.Log.Summable
-import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
-import Submission.Commons.NumberTheory.Nat.two_pow_omega_le_const_mul_rpow
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Log.Summable
+public import Mathlib.NumberTheory.EulerProduct.DirichletLSeries
+public import Submission.Commons.NumberTheory.Nat.two_pow_omega_le_const_mul_rpow
+
+@[expose] public section
 
 namespace Commons.NumberTheory.DirichletSeries
 

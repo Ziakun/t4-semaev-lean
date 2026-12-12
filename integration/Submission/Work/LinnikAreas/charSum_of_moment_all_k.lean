@@ -1,4 +1,8 @@
-import Submission.Commons.NumberTheory.DirichletCharacter.burgess_charSum_uniform_of_moment
+module
+
+public import Submission.Commons.NumberTheory.DirichletCharacter.burgess_charSum_uniform_of_moment
+
+@[expose] public section
 
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 10000

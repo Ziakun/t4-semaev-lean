@@ -1,5 +1,9 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Clean words on a symmetric subset of a finite abelian group

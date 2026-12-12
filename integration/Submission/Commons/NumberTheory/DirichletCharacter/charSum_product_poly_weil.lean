@@ -1,6 +1,10 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.LFunction_conj
-import Submission.Commons.NumberTheory.DirichletCharacter.weil_bound_poly
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.LFunction_conj
+public import Submission.Commons.NumberTheory.DirichletCharacter.weil_bound_poly
+
+@[expose] public section
 
 /-!
 # Weil's bound for `∑_x χ (f x) * conj (χ (g x))`

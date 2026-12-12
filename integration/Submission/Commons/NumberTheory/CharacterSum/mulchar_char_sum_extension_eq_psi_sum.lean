@@ -1,12 +1,16 @@
-import Mathlib.Data.Complex.Basic
-import Mathlib.FieldTheory.Finite.Trace
-import Mathlib.NumberTheory.MulChar.Basic
-import Submission.Commons.Algebra.Polynomial.resultant_eq_norm_adjoinRoot
-import Submission.Commons.FieldTheory.Minpoly.conjRootClass_card_carrier
-import Submission.Commons.FieldTheory.Minpoly.sum_eq_sum_conjRootClass_commmonoid
-import Submission.Commons.FieldTheory.Finite.exists_root_of_irreducible_natDegree_dvd
-import Submission.Commons.FieldTheory.Finite.minpoly_map_eq_prod_pow_card
-import Submission.Commons.FieldTheory.Finite.minpoly_pow_card_pow_eq_self
+module
+
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.FieldTheory.Finite.Trace
+public import Mathlib.NumberTheory.MulChar.Basic
+public import Submission.Commons.Algebra.Polynomial.resultant_eq_norm_adjoinRoot
+public import Submission.Commons.FieldTheory.Minpoly.conjRootClass_card_carrier
+public import Submission.Commons.FieldTheory.Minpoly.sum_eq_sum_conjRootClass_commmonoid
+public import Submission.Commons.FieldTheory.Finite.exists_root_of_irreducible_natDegree_dvd
+public import Submission.Commons.FieldTheory.Finite.minpoly_map_eq_prod_pow_card
+public import Submission.Commons.FieldTheory.Finite.minpoly_pow_card_pow_eq_self
+
+@[expose] public section
 
 set_option linter.style.haveILetI false
 

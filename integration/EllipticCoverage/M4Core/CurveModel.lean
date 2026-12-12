@@ -6,12 +6,16 @@ Authors: local-brain, job ec-cov-m4-core-model-ds
 
 Canonical fixed-model elliptic-curve objects shared by Milestone 4 waves 4C--4E.
 -/
-import Mathlib
-import EllipticCoverage.Composition.Coverage
-import EllipticCoverage.M1FactorialWords.CleanWords
-import EllipticCoverage.M2SizeVarianceModel.SecondMoment
-import EllipticCoverage.M3HasseChebyshev.HasseWrapper
-import EllipticCoverage.M3Final.SizeChebyshevClose
+module
+
+public import Mathlib
+public import EllipticCoverage.Composition.Coverage
+public import EllipticCoverage.M1FactorialWords.CleanWords
+public import EllipticCoverage.M2SizeVarianceModel.SecondMoment
+public import EllipticCoverage.M3HasseChebyshev.HasseWrapper
+public import EllipticCoverage.M3Final.SizeChebyshevClose
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false

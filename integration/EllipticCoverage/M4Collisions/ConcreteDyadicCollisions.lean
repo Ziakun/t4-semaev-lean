@@ -1,12 +1,16 @@
 -- SPDX-License-Identifier: Apache-2.0
-import EllipticCoverage.M4Energy.ConcreteDyadicEnergy
-import EllipticCoverage.M4Core.CurveModel
-import EllipticCoverage.M4Core.Asymptotics
-import EllipticCoverage.M1CleanTransfer.WordTransfer
-import EllipticCoverage.M1FactorialWords.CleanWords
-import EllipticCoverage.M3DensityAssembly.FactorialAndExtraTheorems
-import EllipticCoverage.M3DensityAssembly.DyadicBlockSum
-import EllipticCoverage.M3Final.SizeChebyshevClose
+module
+
+public import EllipticCoverage.M4Energy.ConcreteDyadicEnergy
+public import EllipticCoverage.M4Core.CurveModel
+public import EllipticCoverage.M4Core.Asymptotics
+public import EllipticCoverage.M1CleanTransfer.WordTransfer
+public import EllipticCoverage.M1FactorialWords.CleanWords
+public import EllipticCoverage.M3DensityAssembly.FactorialAndExtraTheorems
+public import EllipticCoverage.M3DensityAssembly.DyadicBlockSum
+public import EllipticCoverage.M3Final.SizeChebyshevClose
+
+@[expose] public section
 
 /-!
 # Concrete dyadic collisions and factorial density (Milestone 4, Wave 4C-3)

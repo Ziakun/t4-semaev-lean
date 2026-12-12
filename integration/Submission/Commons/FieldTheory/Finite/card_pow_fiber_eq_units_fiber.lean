@@ -1,5 +1,9 @@
-import Mathlib.Algebra.Field.Defs
-import Mathlib.SetTheory.Cardinal.Finite
+module
+
+public import Mathlib.Algebra.Field.Defs
+public import Mathlib.SetTheory.Cardinal.Finite
+
+@[expose] public section
 
 namespace Commons.FieldTheory.Finite
 

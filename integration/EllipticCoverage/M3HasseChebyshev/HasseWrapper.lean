@@ -6,9 +6,13 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Wrapper bridging TauCeti's `WeierstrassCurve.hasse_bound` to
 `EllipticCoverage.M3HasseChebyshev.affPts`.
 -/
-import Mathlib
-import EllipticCoverage.M3HasseChebyshev.HasseBound
-import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
+module
+
+public import Mathlib
+public import EllipticCoverage.M3HasseChebyshev.HasseBound
+public import TauCeti.AlgebraicGeometry.EllipticCurve.HasseBound
+
+@[expose] public section
 
 namespace EllipticCoverage.M3HasseChebyshev
 

@@ -1,4 +1,8 @@
-import Mathlib.Algebra.Polynomial.Taylor
+module
+
+public import Mathlib.Algebra.Polynomial.Taylor
+
+@[expose] public section
 
 namespace Commons.Algebra.Polynomial
 

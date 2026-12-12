@@ -1,8 +1,12 @@
 
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.primesq_weil_bound
-import Submission.Commons.NumberTheory.DirichletCharacter.chi_one_add_primePow_isPrimitiveRoot
-import Submission.Commons.NumberTheory.DirichletCharacter.LFunction_conj
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.primesq_weil_bound
+public import Submission.Commons.NumberTheory.DirichletCharacter.chi_one_add_primePow_isPrimitiveRoot
+public import Submission.Commons.NumberTheory.DirichletCharacter.LFunction_conj
+
+@[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.instanceSearchTypes false

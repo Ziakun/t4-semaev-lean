@@ -1,5 +1,9 @@
-import Mathlib
-import Submission.Commons.NumberTheory.ZMod.card_ker_unitsMap_prime_pow
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.ZMod.card_ker_unitsMap_prime_pow
+
+@[expose] public section
 
 namespace Commons.NumberTheory.DirichletCharacter
 

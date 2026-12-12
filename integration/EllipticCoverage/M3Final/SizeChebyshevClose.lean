@@ -3,12 +3,16 @@
 Copyright (c) 2026 The EllipticCoverage authors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib.Tactic
-import IEANTN.Chebyshev
-import EllipticCoverage.M3HasseChebyshev.HasseWrapper
-import EllipticCoverage.M3HasseChebyshev.ChebyshevMertens
-import EllipticCoverage.M2PVClose.SizeVariance
-import EllipticCoverage.M2SizeVarianceModel.SecondMoment
+module
+
+public import Mathlib.Tactic
+public import IEANTN.Chebyshev
+public import EllipticCoverage.M3HasseChebyshev.HasseWrapper
+public import EllipticCoverage.M3HasseChebyshev.ChebyshevMertens
+public import EllipticCoverage.M2PVClose.SizeVariance
+public import EllipticCoverage.M2SizeVarianceModel.SecondMoment
+
+@[expose] public section
 
 /-!
 # Dyadic good-prime size concentration via Chebyshev's inequality

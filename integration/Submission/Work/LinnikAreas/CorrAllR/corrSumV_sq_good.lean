@@ -1,12 +1,16 @@
-import Mathlib
-import Submission.Work.LinnikAreas.CorrAllR.Defs
-import Submission.Work.LinnikAreas.CorrAllR.DefsSq
-import Submission.Work.LinnikAreas.CorrAllR.prod_chi_ratio
-import Submission.Work.LinnikAreas.CorrAllR.deriv_prod_linear_eval
-import Submission.Work.LinnikAreas.CorrAllR.deriv_prod_linear_eval_simple_root
-import Submission.Commons.NumberTheory.DirichletCharacter.primesq_weil_bound
-import Submission.Commons.NumberTheory.DirichletCharacter.chi_one_add_primePow_isPrimitiveRoot
-import Submission.Commons.NumberTheory.DirichletCharacter.LFunction_conj
+module
+
+public import Mathlib
+public import Submission.Work.LinnikAreas.CorrAllR.Defs
+public import Submission.Work.LinnikAreas.CorrAllR.DefsSq
+public import Submission.Work.LinnikAreas.CorrAllR.prod_chi_ratio
+public import Submission.Work.LinnikAreas.CorrAllR.deriv_prod_linear_eval
+public import Submission.Work.LinnikAreas.CorrAllR.deriv_prod_linear_eval_simple_root
+public import Submission.Commons.NumberTheory.DirichletCharacter.primesq_weil_bound
+public import Submission.Commons.NumberTheory.DirichletCharacter.chi_one_add_primePow_isPrimitiveRoot
+public import Submission.Commons.NumberTheory.DirichletCharacter.LFunction_conj
+
+@[expose] public section
 
 set_option backward.isDefEq.respectTransparency false
 set_option backward.isDefEq.respectTransparency.instanceSearchTypes false

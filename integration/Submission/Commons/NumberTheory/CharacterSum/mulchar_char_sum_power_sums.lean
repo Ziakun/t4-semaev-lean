@@ -1,10 +1,14 @@
-import Mathlib
-import Submission.Commons.Algebra.Polynomial.eulerProduct_logDeriv_monic
-import Submission.Commons.Algebra.Polynomial.exists_powerSums_of_recurrence
-import Submission.Commons.Algebra.Polynomial.resultant_eq_norm_adjoinRoot
-import Submission.Commons.FieldTheory.Polynomial.radical_deg_pos_of_monic_deg_pos
-import Submission.Commons.NumberTheory.CharacterSum.mulchar_char_sum_extension_eq_psi_sum
-import Submission.Commons.NumberTheory.CharacterSum.mulchar_sum_monic_resultant_eq_zero
+module
+
+public import Mathlib
+public import Submission.Commons.Algebra.Polynomial.eulerProduct_logDeriv_monic
+public import Submission.Commons.Algebra.Polynomial.exists_powerSums_of_recurrence
+public import Submission.Commons.Algebra.Polynomial.resultant_eq_norm_adjoinRoot
+public import Submission.Commons.FieldTheory.Polynomial.radical_deg_pos_of_monic_deg_pos
+public import Submission.Commons.NumberTheory.CharacterSum.mulchar_char_sum_extension_eq_psi_sum
+public import Submission.Commons.NumberTheory.CharacterSum.mulchar_sum_monic_resultant_eq_zero
+
+@[expose] public section
 
 namespace Commons.NumberTheory.CharacterSum
 

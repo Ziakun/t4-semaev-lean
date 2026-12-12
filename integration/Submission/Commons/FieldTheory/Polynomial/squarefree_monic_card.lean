@@ -1,5 +1,9 @@
-import Mathlib
-import Submission.Commons.Nat.squarefree_count_closed
+module
+
+public import Mathlib
+public import Submission.Commons.Nat.squarefree_count_closed
+
+@[expose] public section
 
 open Polynomial
 open scoped BigOperators

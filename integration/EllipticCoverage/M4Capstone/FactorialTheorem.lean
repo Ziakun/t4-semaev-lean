@@ -1,9 +1,13 @@
 -- SPDX-License-Identifier: Apache-2.0
-import EllipticCoverage.M4Capstone.FactorialPartial
-import EllipticCoverage.M4Capstone.FactorialPerPrime
-import EllipticCoverage.M4Size.DyadicSizeMesh
-import EllipticCoverage.M3DensityAssembly.NaturalPrimeDensity
-import EllipticCoverage.M3Final.DensityAndFactorialClose
+module
+
+public import EllipticCoverage.M4Capstone.FactorialPartial
+public import EllipticCoverage.M4Capstone.FactorialPerPrime
+public import EllipticCoverage.M4Size.DyadicSizeMesh
+public import EllipticCoverage.M3DensityAssembly.NaturalPrimeDensity
+public import EllipticCoverage.M3Final.DensityAndFactorialClose
+
+@[expose] public section
 
 open Filter Finset
 open scoped Topology

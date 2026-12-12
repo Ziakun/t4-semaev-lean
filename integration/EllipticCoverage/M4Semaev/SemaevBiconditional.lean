@@ -7,14 +7,18 @@
   direction, proves the converse over algebraically closed fields of
   characteristic different from two, and derives the logarithmic height bound.
 -/
-import EllipticCoverage.M1SemaevEval.Vanishing
-import EllipticCoverage.M1SemaevEval.WeightedDegreeAndBox
-import EllipticCoverage.M1SemaevSn.SemaevRecursive
-import EllipticCoverage.M1SemaevSn.ResultantNorm
-import EllipticCoverage.M1TwoTorsionSemaev.SemaevNorm
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Polynomial
+module
+
+public import EllipticCoverage.M1SemaevEval.Vanishing
+public import EllipticCoverage.M1SemaevEval.WeightedDegreeAndBox
+public import EllipticCoverage.M1SemaevSn.SemaevRecursive
+public import EllipticCoverage.M1SemaevSn.ResultantNorm
+public import EllipticCoverage.M1TwoTorsionSemaev.SemaevNorm
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.LinearAlgebra.Matrix.Polynomial
+
+@[expose] public section
 
 set_option maxHeartbeats 2000000
 

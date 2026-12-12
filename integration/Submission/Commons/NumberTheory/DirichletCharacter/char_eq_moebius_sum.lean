@@ -1,5 +1,9 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.gaussSum_normSq_eq_conductor
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.gaussSum_normSq_eq_conductor
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 

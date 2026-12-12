@@ -3,16 +3,20 @@
 Copyright (c) 2026 The EllipticCoverage authors.
 SPDX-License-Identifier: Apache-2.0
 -/
-import Mathlib.Tactic
-import Mathlib.Algebra.Polynomial.Roots
+module
 
-import Submission.CubefreeBurgess
-import Submission.Commons.NumberTheory.DivisorBound.card_divisors_le_rpow
-import EllipticCoverage.M2PVClose.SizeVariance
-import EllipticCoverage.M2PolyaVinogradov.PolyaVinogradov
-import EllipticCoverage.M2SizeVarianceModel.SecondMoment
-import EllipticCoverage.M3Final.SizeChebyshevClose
-import EllipticCoverage.M4Bucket.ScaledBucket
+public import Mathlib.Tactic
+public import Mathlib.Algebra.Polynomial.Roots
+
+public import Submission.CubefreeBurgess
+public import Submission.Commons.NumberTheory.DivisorBound.card_divisors_le_rpow
+public import EllipticCoverage.M2PVClose.SizeVariance
+public import EllipticCoverage.M2PolyaVinogradov.PolyaVinogradov
+public import EllipticCoverage.M2SizeVarianceModel.SecondMoment
+public import EllipticCoverage.M3Final.SizeChebyshevClose
+public import EllipticCoverage.M4Bucket.ScaledBucket
+
+@[expose] public section
 
 set_option linter.style.haveILetI false
 

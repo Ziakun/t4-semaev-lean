@@ -1,6 +1,10 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.dvd_sq_two_mul_orderOf_of_primitive
-import Submission.Commons.NumberTheory.DirichletCharacter.burgess_charSum_v_of_cubefree
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.dvd_sq_two_mul_orderOf_of_primitive
+public import Submission.Commons.NumberTheory.DirichletCharacter.burgess_charSum_v_of_cubefree
+
+@[expose] public section
 
 namespace Commons.NumberTheory.DirichletCharacter
 

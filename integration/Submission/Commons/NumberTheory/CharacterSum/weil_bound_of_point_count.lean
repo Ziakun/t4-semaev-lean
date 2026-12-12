@@ -1,9 +1,13 @@
-import Mathlib
-import Submission.Commons.NumberTheory.Stepanov.not_const_mul_pow_of_irreducible
-import Submission.Commons.Analysis.Complex.pow_sum_norm_le_root_sum
-import Submission.Commons.NumberTheory.CharacterSum.mulchar_char_sum_power_sums
-import Submission.Commons.NumberTheory.CharacterSum.mulchar_char_sum_extension_bound
-import Submission.Commons.NumberTheory.Polynomial.ncard_rootSet_algClosure_eq_natDegree_radical
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.Stepanov.not_const_mul_pow_of_irreducible
+public import Submission.Commons.Analysis.Complex.pow_sum_norm_le_root_sum
+public import Submission.Commons.NumberTheory.CharacterSum.mulchar_char_sum_power_sums
+public import Submission.Commons.NumberTheory.CharacterSum.mulchar_char_sum_extension_bound
+public import Submission.Commons.NumberTheory.Polynomial.ncard_rootSet_algClosure_eq_natDegree_radical
+
+@[expose] public section
 
 namespace Commons.NumberTheory.CharacterSum
 

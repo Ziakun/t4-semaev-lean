@@ -1,5 +1,9 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.polya_vinogradov
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.polya_vinogradov
+
+@[expose] public section
 
 open scoped BigOperators
 

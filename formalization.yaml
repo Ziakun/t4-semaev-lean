@@ -1,0 +1,112 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+
+project:
+  name: Counting zero sums on elliptic curves by valuations of Semaev polynomials
+  description: >-
+    For a short integral Weierstrass equation at a good prime, the number
+    of ordered affine zero sums with prescribed abscissas is at most twice
+    the prime-adic valuation of the corresponding nonzero integral Semaev
+    value. This controls collisions of short interval sums. On one set of
+    primes of relative natural density one, an order satisfying a base-four
+    factorial criterion has two factorial cardinality asymptotics and two
+    multiset uniqueness limits. The order one lower has its factorial
+    asymptotic and both uniqueness limits throughout the full order range,
+    on the same interval. A rounded Lambert order gives these conclusions
+    when the corresponding base-sixteen criterion eventually fails for
+    every diverging reserve.
+  authors: [Oleg Ziakun]
+  license: Apache-2.0
+  responsible_maintainers: [Oleg Ziakun]
+
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11G20, 11B30, 11N05]
+
+sources:
+  - title: Counting zero sums on elliptic curves by valuations of Semaev polynomials
+    authors: [Oleg Ziakun]
+    type: paper
+    relationship: formalizes
+    note: Author's manuscript. Theorem 1 (inequality (1)), Theorem 3 and the specified part of Corollary 7.
+  - title: Factorial coverage and additive energy of short elliptic-curve intervals across primes of reduction
+    authors: [Diana Sulmone]
+    type: paper
+    id: https://hexagonmath.org/2612.00647v1
+    relationship: adapts
+    license: CC-BY-4.0
+    note: >-
+      Supplies the density, size, collision and uniqueness framework for the
+      interval application. T4 substitutes a valuation bound and a base-four
+      sufficient condition. The corresponding bundled Lean code uses Apache-2.0.
+  - title: Summation polynomials and the discrete logarithm problem on elliptic curves
+    authors: [Igor Semaev]
+    type: paper
+    id: https://eprint.iacr.org/2004/031
+    relationship: background
+    note: The summation polynomials used to encode abscissa relations.
+
+related_formalizations:
+  - id: https://github.com/sulmone/ai-research/tree/a2a8dcb2e7e766afcc05254f09f30c3accc4f4e9/elliptic-interval-sums
+    relationship: adapts
+    note: Retained EllipticCoverage prerequisites and adapted arguments. See NOTICE and provenance/.
+
+status:
+  scope: >-
+    The local inequality in Theorem 1, all of Theorem 3 and the Lambert
+    specialization with eventual failure of the base-sixteen criterion in
+    Corollary 7. The local sharpness claim, the unrestricted estimate (8),
+    the general comparison across bases, the rounded-order difference
+    asymptotic and Corollary 8 remain manuscript results.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: copilot
+      framework: OpenAI ChatGPT
+      tool_setup: Substantial assistance with mathematical development, Lean proofs and drafting.
+    - method: agent
+      framework: OpenAI Codex
+      tool_setup: Lean module migration, statement alignment, repository preparation and verification.
+  notes: Oleg Ziakun authored the manuscript and commissioned the port. Exact model identifiers for the historical work are unavailable.
+
+fidelity:
+  divergences: >-
+    The local statement takes good reduction of the prime as its hypothesis,
+    which already implies that the integral discriminant is nonzero.
+    Valuation is applied to the absolute value of the integer evaluation.
+    The Lambert order is total, with the convention m(0) = m(1) = m(2) = 2.
+    The compared Lambert statement records eventual failure for base sixteen.
+
+review:
+  status: agent-reviewed
+  reviewers: [OpenAI Codex]
+  notes: >-
+    The author supplied the manuscript and source snapshot. The port uses
+    source alignment and machine checking. Human review of the adapted
+    commit and independent mathematical peer review have not been established.
+
+alignment:
+  namespace: T4.Palomar
+  statements:
+    - source: Theorem 1, inequality (1)
+      lean: T4.Palomar.valuationBound
+      module: Solution
+      status: proved
+      note: Applies T4.Geometric.semaev_V2. The count retains repeated abscissas and points of order two.
+    - source: Theorem 3
+      lean: T4.Palomar.factorialAsymptotic
+      module: Solution
+      status: proved
+      note: Applies T4.Final.theorem_factorial_unconditional_good_primes4 with its original quantifiers.
+    - source: Corollary 7, Lambert specialization and base-sixteen criterion
+      lean: T4.Palomar.lambertSpecialization
+      module: Solution
+      status: partial
+      note: Applies T4.Final.theorem_lambert4_unconditional. The broader manuscript comparisons are outside this declaration.
+
+acknowledgements: >-
+  Diana Sulmone and the EllipticCoverage authors, the authors and maintainers
+  of CCDN, Tau Ceti and the Burgess formalization, and Lean and Mathlib contributors.

@@ -1,7 +1,11 @@
-import Mathlib
-import Submission.Commons.Data.Nat.factorization_prod_prime_pow_apply
-import Submission.Commons.NumberTheory.DirichletCharacter.primitive_factor_coprime
-import Submission.Commons.NumberTheory.DirichletCharacter.char_interval_sum_weyl_bound_aux
+module
+
+public import Mathlib
+public import Submission.Commons.Data.Nat.factorization_prod_prime_pow_apply
+public import Submission.Commons.NumberTheory.DirichletCharacter.primitive_factor_coprime
+public import Submission.Commons.NumberTheory.DirichletCharacter.char_interval_sum_weyl_bound_aux
+
+@[expose] public section
 
 /-!
 # Burgess's bound for general moduli from the cube-free case

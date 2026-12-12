@@ -1,10 +1,14 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.LSeries_partial_sums_tendsto
-import Submission.Commons.NumberTheory.DirichletCharacter.polya_vinogradov
-import Submission.Commons.Algebra.BigOperators.abel_window
-import Submission.Commons.Analysis.Asymptotics.abel_tail_bound_finite
-import Submission.Commons.Analysis.Real.log_pow_le_mul_rpow
-import Submission.Commons.NumberTheory.DivisorBound.card_divisors_le_rpow
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.LSeries_partial_sums_tendsto
+public import Submission.Commons.NumberTheory.DirichletCharacter.polya_vinogradov
+public import Submission.Commons.Algebra.BigOperators.abel_window
+public import Submission.Commons.Analysis.Asymptotics.abel_tail_bound_finite
+public import Submission.Commons.Analysis.Real.log_pow_le_mul_rpow
+public import Submission.Commons.NumberTheory.DivisorBound.card_divisors_le_rpow
+
+@[expose] public section
 
 open scoped BigOperators
 open Finset MeasureTheory intervalIntegral

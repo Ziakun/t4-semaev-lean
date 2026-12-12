@@ -1,12 +1,16 @@
 -- SPDX-License-Identifier: Apache-2.0
-import EllipticCoverage.M4Capstone.FactorialPerPrime
-import EllipticCoverage.M4Collisions.FactorialBadFraction
-import EllipticCoverage.M4Size.DyadicSizeMesh
-import EllipticCoverage.M4Energy.ConcreteDyadicEnergy
-import EllipticCoverage.M1CleanTransfer.WordTransfer
-import EllipticCoverage.M4Core.Asymptotics
-import EllipticCoverage.M3Final.DensityAndFactorialClose
-import EllipticCoverage.M3DensityAssembly.DyadicBlockSum
+module
+
+public import EllipticCoverage.M4Capstone.FactorialPerPrime
+public import EllipticCoverage.M4Collisions.FactorialBadFraction
+public import EllipticCoverage.M4Size.DyadicSizeMesh
+public import EllipticCoverage.M4Energy.ConcreteDyadicEnergy
+public import EllipticCoverage.M1CleanTransfer.WordTransfer
+public import EllipticCoverage.M4Core.Asymptotics
+public import EllipticCoverage.M3Final.DensityAndFactorialClose
+public import EllipticCoverage.M3DensityAssembly.DyadicBlockSum
+
+@[expose] public section
 
 namespace EllipticCoverage.M4Capstone
 

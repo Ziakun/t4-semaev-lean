@@ -7,12 +7,16 @@ Authors: local-brain, job ec-cov-m4-factorial-perprime-ds
 Per-prime deterministic factorial leading-term and uniqueness transfer
 (Milestone 4, Wave 4D-2a).
 -/
-import EllipticCoverage.M4Collisions.ConcreteDyadicCollisions
-import EllipticCoverage.M4Energy.ConcreteDyadicEnergy
-import EllipticCoverage.M4Core.CurveModel
-import EllipticCoverage.Composition.Coverage
-import EllipticCoverage.M1CleanTransfer.WordTransfer
-import EllipticCoverage.M1FactorialWords.CleanWords
+module
+
+public import EllipticCoverage.M4Collisions.ConcreteDyadicCollisions
+public import EllipticCoverage.M4Energy.ConcreteDyadicEnergy
+public import EllipticCoverage.M4Core.CurveModel
+public import EllipticCoverage.Composition.Coverage
+public import EllipticCoverage.M1CleanTransfer.WordTransfer
+public import EllipticCoverage.M1FactorialWords.CleanWords
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false

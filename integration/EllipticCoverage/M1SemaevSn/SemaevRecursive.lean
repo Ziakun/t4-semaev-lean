@@ -7,7 +7,11 @@
   in the last abscissa.  The main result is the norm bound
   `l1Norm (Sn n) ≤ H n`.
 -/
-import EllipticCoverage.M1SemaevSn.ResultantNorm
+module
+
+public import EllipticCoverage.M1SemaevSn.ResultantNorm
+
+@[expose] public section
 
 set_option maxHeartbeats 1000000
 

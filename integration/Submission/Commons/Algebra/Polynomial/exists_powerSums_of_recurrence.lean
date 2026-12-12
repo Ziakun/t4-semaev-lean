@@ -1,9 +1,13 @@
-import Mathlib.Analysis.Complex.Polynomial.Basic
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.PowerSeries.Inverse
-import Mathlib.RingTheory.PowerSeries.WellKnown
-import Mathlib.RingTheory.RegularLocalRing.Defs
-import Mathlib.RingTheory.SimpleRing.Principal
+module
+
+public import Mathlib.Analysis.Complex.Polynomial.Basic
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.PowerSeries.Inverse
+public import Mathlib.RingTheory.PowerSeries.WellKnown
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 namespace Commons.Algebra.Polynomial
 

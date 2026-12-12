@@ -3,21 +3,25 @@
 Copyright (c) 2026 The EllipticCoverage contributors.
 Released under Apache-2.0 license.
 -/
-import EllipticCoverage.M4Torsion.QbarQuadraticTorsion
-import EllipticCoverage.M4Char0.BlockBoundsD56
-import EllipticCoverage.M4Char0.BlockCountLemmas
-import Mathlib.FieldTheory.Galois.Basic
-import Mathlib.FieldTheory.Normal.Basic
-import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
-import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
-import Mathlib.FieldTheory.Separable
-import Mathlib.GroupTheory.PGroup
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.FieldTheory.SplittingField.IsSplittingField
-import Mathlib.Algebra.Polynomial.Splits
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Algebra.Polynomial.Monic
-import Mathlib.Data.Int.Associated
+module
+
+public import EllipticCoverage.M4Torsion.QbarQuadraticTorsion
+public import EllipticCoverage.M4Char0.BlockBoundsD56
+public import EllipticCoverage.M4Char0.BlockCountLemmas
+public import Mathlib.FieldTheory.Galois.Basic
+public import Mathlib.FieldTheory.Normal.Basic
+public import Mathlib.FieldTheory.IntermediateField.Adjoin.Basic
+public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+public import Mathlib.FieldTheory.Separable
+public import Mathlib.GroupTheory.PGroup
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.FieldTheory.SplittingField.IsSplittingField
+public import Mathlib.Algebra.Polynomial.Splits
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Algebra.Polynomial.Monic
+public import Mathlib.Data.Int.Associated
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false

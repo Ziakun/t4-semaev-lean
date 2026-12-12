@@ -15,7 +15,11 @@ The Chebyshev input is isolated in the explicit hypothesis `hCheb`; it is the
 standard estimate supplied by the arithmetic sibling module.  The remaining
 argument is elementary and fully formalized here.
 -/
-import EllipticCoverage.M3DensityAssembly.NaturalPrimeDensity
+module
+
+public import EllipticCoverage.M3DensityAssembly.NaturalPrimeDensity
+
+@[expose] public section
 
 namespace EllipticCoverage.M3DensityAssembly
 

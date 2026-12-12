@@ -1,8 +1,12 @@
-import Mathlib
-import Submission.Work.LinnikAreas.CorrAllR.corrSumV_sq_good
-import Submission.Work.LinnikAreas.CorrAllR.corrSumV_crt_split
-import Submission.Commons.NumberTheory.DirichletCharacter.charCorrelation_global_sharp_aux
-import Submission.Commons.NumberTheory.DirichletCharacter.weil_local_bound
+module
+
+public import Mathlib
+public import Submission.Work.LinnikAreas.CorrAllR.corrSumV_sq_good
+public import Submission.Work.LinnikAreas.CorrAllR.corrSumV_crt_split
+public import Submission.Commons.NumberTheory.DirichletCharacter.charCorrelation_global_sharp_aux
+public import Submission.Commons.NumberTheory.DirichletCharacter.weil_local_bound
+
+@[expose] public section
 
 /-!
 # The general-`r` correlation bound for cube-free moduli (the singleton case)

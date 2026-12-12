@@ -1,5 +1,9 @@
-import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
-import Mathlib.NumberTheory.LSeries.DirichletContinuation
+module
+
+public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+public import Mathlib.NumberTheory.LSeries.DirichletContinuation
+
+@[expose] public section
 
 /-!
 # Conjugation of Dirichlet L-functions

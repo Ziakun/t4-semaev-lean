@@ -1,6 +1,10 @@
-import Mathlib
-import Submission.Commons.Data.Nat.gcd_eq_sum_totient_divisors_ne_zero
-import Submission.Commons.NumberTheory.Gcd.gcd_sum_Icc_le
+module
+
+public import Mathlib
+public import Submission.Commons.Data.Nat.gcd_eq_sum_totient_divisors_ne_zero
+public import Submission.Commons.NumberTheory.Gcd.gcd_sum_Icc_le
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Divisors
 

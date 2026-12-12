@@ -1,5 +1,9 @@
-import Mathlib.FieldTheory.Finite.Basic
-import Submission.Commons.Algebra.Polynomial.hasseDeriv_mul_X_pow_prime_pow
+module
+
+public import Mathlib.FieldTheory.Finite.Basic
+public import Submission.Commons.Algebra.Polynomial.hasseDeriv_mul_X_pow_prime_pow
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Stepanov
 

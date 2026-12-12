@@ -1,9 +1,13 @@
-import Mathlib.RingTheory.Artinian.Instances
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.LocalProperties.Reduced
-import Mathlib.RingTheory.PicardGroup
-import Mathlib.RingTheory.RegularLocalRing.Defs
-import Mathlib.RingTheory.SimpleRing.Principal
+module
+
+public import Mathlib.RingTheory.Artinian.Instances
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.LocalProperties.Reduced
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 namespace Commons.FieldTheory.PolyFraction
 

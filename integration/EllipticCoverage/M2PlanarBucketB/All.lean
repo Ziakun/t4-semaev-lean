@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import EllipticCoverage.M2PlanarBucketB.BasisBAndBezout
-import EllipticCoverage.M2PlanarBucketB.BezoutBasisB
-import EllipticCoverage.M2PlanarBucketB.BasisBBezoutBound
-import EllipticCoverage.M2PlanarBucketB.RankAmplification
-import EllipticCoverage.M2PlanarBucketB.BucketAssembly
-import EllipticCoverage.M2PlanarBucketB.HenselAndBucket
+module
+
+public import EllipticCoverage.M2PlanarBucketB.BasisBAndBezout
+public import EllipticCoverage.M2PlanarBucketB.BezoutBasisB
+public import EllipticCoverage.M2PlanarBucketB.BasisBBezoutBound
+public import EllipticCoverage.M2PlanarBucketB.RankAmplification
+public import EllipticCoverage.M2PlanarBucketB.BucketAssembly
+public import EllipticCoverage.M2PlanarBucketB.HenselAndBucket
+
+@[expose] public section

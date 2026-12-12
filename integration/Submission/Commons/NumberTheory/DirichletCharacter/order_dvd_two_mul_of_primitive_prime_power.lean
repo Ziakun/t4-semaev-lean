@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Data.Complex.Basic
-import Mathlib.NumberTheory.DirichletCharacter.Basic
-import Mathlib.RingTheory.ZMod.UnitsCyclic
+module
+
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Data.Complex.Basic
+public import Mathlib.NumberTheory.DirichletCharacter.Basic
+public import Mathlib.RingTheory.ZMod.UnitsCyclic
+
+@[expose] public section
 
 namespace Commons.NumberTheory.DirichletCharacter
 

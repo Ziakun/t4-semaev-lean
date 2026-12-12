@@ -22,12 +22,16 @@ algebraic combination that produces the second (non-paired) term
 
 -/
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Data.Int.NatPrime
-import Mathlib.Data.Nat.Factorization.Basic
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Nat.Factorial.DoubleFactorial
+module
+
+public import Mathlib.Data.Int.NatPrime
+public import Mathlib.Data.Nat.Factorization.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Data.Nat.Factorial.DoubleFactorial
+
+@[expose] public section
 
 open Finset
 open scoped BigOperators

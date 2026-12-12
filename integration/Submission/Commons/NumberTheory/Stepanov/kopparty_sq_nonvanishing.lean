@@ -1,11 +1,15 @@
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Data.Int.ConditionallyCompleteOrder
-import Mathlib.Data.Int.Star
-import Mathlib.FieldTheory.Finite.Basic
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.RegularLocalRing.Defs
-import Submission.Commons.Algebra.Polynomial.eq_zero_of_mul_sq_eq_C_mul_sq
-import Submission.Commons.Algebra.Polynomial.exists_sq_of_derivative_eq_zero_finite
+module
+
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Data.Int.ConditionallyCompleteOrder
+public import Mathlib.Data.Int.Star
+public import Mathlib.FieldTheory.Finite.Basic
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Submission.Commons.Algebra.Polynomial.eq_zero_of_mul_sq_eq_C_mul_sq
+public import Submission.Commons.Algebra.Polynomial.exists_sq_of_derivative_eq_zero_finite
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Stepanov
 

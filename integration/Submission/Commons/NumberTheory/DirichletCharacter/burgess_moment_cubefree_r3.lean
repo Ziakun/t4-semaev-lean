@@ -1,11 +1,15 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.burgess_moment_squarefree_r2
-import Submission.Commons.NumberTheory.DirichletCharacter.charCorrelation6_cubefree_global
-import Submission.Commons.NumberTheory.Divisors.sum_gcd_le_of_pos
-import Submission.Commons.NumberTheory.DivisorBound.card_divisors_le_rpow
-import Submission.Commons.NumberTheory.DirichletSeries.omega_euler_product
-import Submission.Commons.Combinatorics.Counting.card_forall_exists_eq_le
-import Submission.Commons.Combinatorics.Counting.sum_fun_prod_erase_eq
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.burgess_moment_squarefree_r2
+public import Submission.Commons.NumberTheory.DirichletCharacter.charCorrelation6_cubefree_global
+public import Submission.Commons.NumberTheory.Divisors.sum_gcd_le_of_pos
+public import Submission.Commons.NumberTheory.DivisorBound.card_divisors_le_rpow
+public import Submission.Commons.NumberTheory.DirichletSeries.omega_euler_product
+public import Submission.Commons.Combinatorics.Counting.card_forall_exists_eq_le
+public import Submission.Commons.Combinatorics.Counting.sum_fun_prod_erase_eq
+
+@[expose] public section
 
 open Finset
 open scoped BigOperators

@@ -1,8 +1,12 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.weil_bound_poly
-import Submission.Commons.NumberTheory.DirichletCharacter.charSum_product_poly_weil
-import Submission.Commons.Algebra.Polynomial.mult_modEq_of_const_mul_pow
-import Submission.Commons.Combinatorics.Counting.card_fin_fun_sum_le
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.weil_bound_poly
+public import Submission.Commons.NumberTheory.DirichletCharacter.charSum_product_poly_weil
+public import Submission.Commons.Algebra.Polynomial.mult_modEq_of_const_mul_pow
+public import Submission.Commons.Combinatorics.Counting.card_fin_fun_sum_le
+
+@[expose] public section
 
 open Finset
 open scoped BigOperators

@@ -1,4 +1,8 @@
-import Mathlib.NumberTheory.Chebyshev
+module
+
+public import Mathlib.NumberTheory.Chebyshev
+
+@[expose] public section
 
 open scoped ArithmeticFunction
 open Finset

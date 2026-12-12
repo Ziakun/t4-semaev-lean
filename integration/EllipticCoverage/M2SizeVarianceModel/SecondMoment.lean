@@ -1,13 +1,17 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Tactic
-import Mathlib.Algebra.Squarefree.Basic
-import Mathlib.Data.Int.GCD
-import Mathlib.Data.Nat.Squarefree
-import Mathlib.NumberTheory.LegendreSymbol.Basic
-import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
-import Mathlib.Data.ZMod.Basic
-import EllipticCoverage.M2PVClose.SizeVariance
-import EllipticCoverage.M2SizeVarianceModel.ReciprocityClasses
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Algebra.Squarefree.Basic
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Data.Nat.Squarefree
+public import Mathlib.NumberTheory.LegendreSymbol.Basic
+public import Mathlib.NumberTheory.LegendreSymbol.JacobiSymbol
+public import Mathlib.Data.ZMod.Basic
+public import EllipticCoverage.M2PVClose.SizeVariance
+public import EllipticCoverage.M2SizeVarianceModel.ReciprocityClasses
+
+@[expose] public section
 
 /-!
 # Second moment and elliptic-curve bucket characters

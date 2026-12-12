@@ -1,5 +1,9 @@
-import Mathlib.Data.Int.Star
-import Submission.Commons.NumberTheory.Gcd.gcd_sum_Icc_le
+module
+
+public import Mathlib.Data.Int.Star
+public import Submission.Commons.NumberTheory.Gcd.gcd_sum_Icc_le
+
+@[expose] public section
 
 open Finset
 

@@ -3,7 +3,11 @@
 Copyright (c) 2026 The EllipticCoverage authors.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 open Finset ArithmeticFunction Nat
 open scoped Nat.Prime

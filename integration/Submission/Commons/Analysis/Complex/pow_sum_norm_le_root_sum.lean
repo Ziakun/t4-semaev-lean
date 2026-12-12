@@ -1,5 +1,9 @@
-import Mathlib
-import Submission.Commons.Analysis.Complex.pow_sum_norm_le_root
+module
+
+public import Mathlib
+public import Submission.Commons.Analysis.Complex.pow_sum_norm_le_root
+
+@[expose] public section
 
 namespace Commons.Analysis.Complex
 

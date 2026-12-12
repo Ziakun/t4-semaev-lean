@@ -1,4 +1,8 @@
-import Mathlib.Data.Nat.Factorization.Defs
+module
+
+public import Mathlib.Data.Nat.Factorization.Defs
+
+@[expose] public section
 
 namespace Commons.Data.Nat
 

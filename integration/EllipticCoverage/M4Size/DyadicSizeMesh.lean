@@ -6,14 +6,18 @@ Authors: overnight-brain, job ec-cov-m4-size-mesh-ds
 
 Milestone 4, Wave 4C-1: the dyadic size/mesh / bad-fraction theorem.
 -/
-import Mathlib
-import EllipticCoverage.M4Size.BurgessSizeVariance
-import EllipticCoverage.M4Bucket.ScaledBucket
-import EllipticCoverage.M4Core.CurveModel
-import EllipticCoverage.M4Core.Asymptotics
-import EllipticCoverage.M3Final.SizeChebyshevClose
-import EllipticCoverage.M3DensityAssembly.DyadicBlockSum
-import EllipticCoverage.M3DensityAssembly.NaturalPrimeDensity
+module
+
+public import Mathlib
+public import EllipticCoverage.M4Size.BurgessSizeVariance
+public import EllipticCoverage.M4Bucket.ScaledBucket
+public import EllipticCoverage.M4Core.CurveModel
+public import EllipticCoverage.M4Core.Asymptotics
+public import EllipticCoverage.M3Final.SizeChebyshevClose
+public import EllipticCoverage.M3DensityAssembly.DyadicBlockSum
+public import EllipticCoverage.M3DensityAssembly.NaturalPrimeDensity
+
+@[expose] public section
 
 set_option maxHeartbeats 800000
 set_option linter.unusedSectionVars false

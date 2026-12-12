@@ -1,5 +1,9 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 open Filter Real
 
 namespace EllipticCoverage.M4Core

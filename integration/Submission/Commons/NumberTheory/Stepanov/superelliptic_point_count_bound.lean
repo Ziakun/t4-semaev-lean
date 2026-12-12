@@ -1,6 +1,10 @@
-import Mathlib
-import Submission.Commons.NumberTheory.Stepanov.ncard_points_superelliptic
-import Submission.Commons.NumberTheory.Stepanov.superelliptic_char_sum_bound
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.Stepanov.ncard_points_superelliptic
+public import Submission.Commons.NumberTheory.Stepanov.superelliptic_char_sum_bound
+
+@[expose] public section
 
 /-!
 # Stepanov's bound for the superelliptic point count

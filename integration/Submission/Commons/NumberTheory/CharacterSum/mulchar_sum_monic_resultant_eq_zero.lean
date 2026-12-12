@@ -1,10 +1,14 @@
-import Mathlib.Analysis.CStarAlgebra.Classes
-import Mathlib.FieldTheory.Finite.GaloisField
-import Mathlib.LinearAlgebra.FreeModule.PID
-import Mathlib.NumberTheory.MulChar.Basic
-import Mathlib.RingTheory.Flat.TorsionFree
-import Submission.Commons.Algebra.Polynomial.resultant_eq_norm_adjoinRoot
-import Submission.Commons.FieldTheory.Polynomial.monic_index_ge_card_le
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.FieldTheory.Finite.GaloisField
+public import Mathlib.LinearAlgebra.FreeModule.PID
+public import Mathlib.NumberTheory.MulChar.Basic
+public import Mathlib.RingTheory.Flat.TorsionFree
+public import Submission.Commons.Algebra.Polynomial.resultant_eq_norm_adjoinRoot
+public import Submission.Commons.FieldTheory.Polynomial.monic_index_ge_card_le
+
+@[expose] public section
 
 namespace Commons.NumberTheory.CharacterSum
 

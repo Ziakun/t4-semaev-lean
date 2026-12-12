@@ -1,8 +1,12 @@
 -- SPDX-License-Identifier: Apache-2.0
-import EllipticCoverage.M4Energy.ConcreteDyadicEnergy
-import EllipticCoverage.M4Collisions.ConcreteDyadicCollisions
-import EllipticCoverage.M4Core.Asymptotics
-import EllipticCoverage.M3DensityAssembly.FactorialAndExtraTheorems
+module
+
+public import EllipticCoverage.M4Energy.ConcreteDyadicEnergy
+public import EllipticCoverage.M4Collisions.ConcreteDyadicCollisions
+public import EllipticCoverage.M4Core.Asymptotics
+public import EllipticCoverage.M3DensityAssembly.FactorialAndExtraTheorems
+
+@[expose] public section
 
 /-!
 # Discharging `hNonpaired` for the dyadic factorial tail

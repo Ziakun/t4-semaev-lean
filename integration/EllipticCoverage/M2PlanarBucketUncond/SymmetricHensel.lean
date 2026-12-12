@@ -1,9 +1,13 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Algebra.Order.Ring.Rat
-import EllipticCoverage.M2PlanarDetClose.HenselDet
-import EllipticCoverage.M2PlanarBucketB.All
+module
+
+public import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Algebra.Order.Ring.Rat
+public import EllipticCoverage.M2PlanarDetClose.HenselDet
+public import EllipticCoverage.M2PlanarBucketB.All
+
+@[expose] public section
 
 /-!
 # Basis B: symmetric `x`-Hensel lift and nonsingular residue classes

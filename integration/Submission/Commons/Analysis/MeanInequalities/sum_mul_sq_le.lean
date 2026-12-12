@@ -1,4 +1,8 @@
-import Mathlib.Algebra.Order.Star.Real
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+
+@[expose] public section
 
 set_option linter.unusedVariables false
 

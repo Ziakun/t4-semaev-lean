@@ -1,10 +1,14 @@
-import Mathlib.Algebra.Field.GeomSum
-import Mathlib.Analysis.CStarAlgebra.Classes
-import Mathlib.Data.Int.Star
-import Mathlib.NumberTheory.DirichletCharacter.Bounds
-import Mathlib.RingTheory.SimpleRing.Principal
-import Submission.Commons.NumberTheory.DirichletCharacter.order_dvd_two_mul_of_primitive_prime_power
-import Submission.Commons.Algebra.Polynomial.eval_add_eq_eval_add_derivative_mul_of_sq_eq_zero
+module
+
+public import Mathlib.Algebra.Field.GeomSum
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.Data.Int.Star
+public import Mathlib.NumberTheory.DirichletCharacter.Bounds
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Submission.Commons.NumberTheory.DirichletCharacter.order_dvd_two_mul_of_primitive_prime_power
+public import Submission.Commons.Algebra.Polynomial.eval_add_eq_eval_add_derivative_mul_of_sq_eq_zero
+
+@[expose] public section
 
 /-!
 # A Weil-type bound for polynomial character sums modulo `p ^ 2`

@@ -1,8 +1,12 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.burgess_prime_of_moment
-import Submission.Commons.NumberTheory.Chebyshev.theta_le_log3_mul
-import Submission.Commons.NumberTheory.Chebyshev.cumulativePrimePowerLeSqrt
-import Submission.Commons.NumberTheory.Linnik.polyaVinogradov
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.burgess_prime_of_moment
+public import Submission.Commons.NumberTheory.Chebyshev.theta_le_log3_mul
+public import Submission.Commons.NumberTheory.Chebyshev.cumulativePrimePowerLeSqrt
+public import Submission.Commons.NumberTheory.Linnik.polyaVinogradov
+
+@[expose] public section
 
 set_option maxHeartbeats 8000000
 set_option maxRecDepth 10000

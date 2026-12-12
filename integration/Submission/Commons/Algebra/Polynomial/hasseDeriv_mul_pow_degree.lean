@@ -1,4 +1,8 @@
-import Mathlib.Algebra.Polynomial.HasseDeriv
+module
+
+public import Mathlib.Algebra.Polynomial.HasseDeriv
+
+@[expose] public section
 
 namespace Commons.Algebra.Polynomial
 

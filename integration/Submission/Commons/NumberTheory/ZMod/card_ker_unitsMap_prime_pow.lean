@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # The kernel of the reduction map `(ZMod pᵃ)ˣ →* (ZMod pᵃ⁻¹)ˣ`

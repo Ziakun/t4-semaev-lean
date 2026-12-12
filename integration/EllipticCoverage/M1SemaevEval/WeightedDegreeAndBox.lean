@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import EllipticCoverage.M1SemaevSn.SemaevRecursive
-import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import EllipticCoverage.M1SemaevSn.SemaevRecursive
+public import Mathlib.RingTheory.MvPolynomial.WeightedHomogeneous
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 /-!
 # Weighted degree of the recursive Semaev polynomials and box evaluation bounds
@@ -526,6 +530,7 @@ lemma polyWdeg_add_le (w : σ → ℕ) (p q : Polynomial (MvPolynomial σ ℤ)) 
         (Finset.le_sup (f := fun k => wdeg w (q.coeff k) + k)
           (Polynomial.mem_support_iff.mpr hq))
         (le_max_right _ _)
+  rw [Polynomial.coeff_add]
   calc wdeg w (p.coeff k + q.coeff k) + k
       ≤ max (wdeg w (p.coeff k)) (wdeg w (q.coeff k)) + k :=
         Nat.add_le_add_right (wdeg_add_le w _ _) k

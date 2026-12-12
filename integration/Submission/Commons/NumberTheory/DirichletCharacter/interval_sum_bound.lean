@@ -1,6 +1,10 @@
-import Mathlib.Analysis.CStarAlgebra.Classes
-import Mathlib.NumberTheory.DirichletCharacter.Bounds
-import Mathlib.RingTheory.SimpleRing.Principal
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.NumberTheory.DirichletCharacter.Bounds
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 open scoped BigOperators
 set_option autoImplicit false

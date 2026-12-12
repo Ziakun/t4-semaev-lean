@@ -1,4 +1,8 @@
-import T4Complete
+module
+
+public import Solution
+
+public section
 set_option autoImplicit false
 set_option pp.proofs false
 #print T4.Weighted.zeroLifts
@@ -29,3 +33,10 @@ set_option pp.proofs false
 #print axioms EllipticCoverage.M4Capstone4.theorem_factorial_of_propBound_good_primes
 #print axioms T4.Final.theorem_factorial_unconditional_good_primes4
 #print axioms T4.Final.theorem_lambert4_unconditional
+
+#check T4.Palomar.valuationBound
+#check T4.Palomar.factorialAsymptotic
+#check T4.Palomar.lambertSpecialization
+#print axioms T4.Palomar.valuationBound
+#print axioms T4.Palomar.factorialAsymptotic
+#print axioms T4.Palomar.lambertSpecialization

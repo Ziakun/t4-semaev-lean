@@ -3,10 +3,15 @@
 Copyright (c) 2026 The EllipticCoverage contributors.
 Released under Apache-2.0 license.
 -/
-import Mathlib.FieldTheory.AlgebraicClosure
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
-import EllipticCoverage.M1TwoTorsionSemaev.TwoTorsionChord
+module
+
+public import Mathlib.FieldTheory.AlgebraicClosure
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.VariableChange
+public import EllipticCoverage.M1TwoTorsionSemaev.TwoTorsionChord
+public import LeanEval.RamanujanPetersson.TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Basic
+
+@[expose] public section
 
 /-!
 # Atomic single-block counting lemmas (char 0)

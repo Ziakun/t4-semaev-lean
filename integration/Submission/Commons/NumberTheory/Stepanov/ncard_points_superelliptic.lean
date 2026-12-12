@@ -1,8 +1,12 @@
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.RingTheory.RegularLocalRing.Defs
-import Mathlib.RingTheory.SimpleRing.Principal
-import Submission.Commons.GroupTheory.Cyclic.fiber_card_pow_eq_of_pow_eq_one
+module
+
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.IntegralDomain
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+public import Submission.Commons.GroupTheory.Cyclic.fiber_card_pow_eq_of_pow_eq_one
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Stepanov
 

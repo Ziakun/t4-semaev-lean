@@ -1,9 +1,13 @@
-import Mathlib
-import Submission.Commons.FieldTheory.Polynomial.monic_index_ge_card_le
-import Submission.Commons.FieldTheory.Polynomial.squarefree_monic_card
-import Submission.Commons.Algebra.Polynomial.sum_natDegree_mul_count_normalizedFactors
-import Submission.Commons.NumberTheory.Nat.sum_range_divisors_reindex
-import Submission.Commons.Algebra.Polynomial.pow_dvd_iff_le_count_normalizedFactors
+module
+
+public import Mathlib
+public import Submission.Commons.FieldTheory.Polynomial.monic_index_ge_card_le
+public import Submission.Commons.FieldTheory.Polynomial.squarefree_monic_card
+public import Submission.Commons.Algebra.Polynomial.sum_natDegree_mul_count_normalizedFactors
+public import Submission.Commons.NumberTheory.Nat.sum_range_divisors_reindex
+public import Submission.Commons.Algebra.Polynomial.pow_dvd_iff_le_count_normalizedFactors
+
+@[expose] public section
 
 set_option maxHeartbeats 1000000
 

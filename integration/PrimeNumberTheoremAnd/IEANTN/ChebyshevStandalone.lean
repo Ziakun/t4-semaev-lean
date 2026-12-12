@@ -13,18 +13,24 @@ Modifications for Lean 4.35.0 + Mathlib `56a00585` standalone verification:
 - Added explicit large-`x` corollaries `psi_lower_092`, `psi_upper_111`, and the dyadic
   prime-counting lower bound `dyadic_prime_count_lower` (`π(2P) - π(P) ≫ P / log P`).
 -/
-import Mathlib.Algebra.Lie.OfAssociative
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Data.Rat.Cast.OfScientific
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.NumberTheory.Chebyshev
-import Mathlib.Tactic.NormNum.BigOperators
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Calculus.MeanValue
-import Mathlib.Analysis.SumIntegralComparisons
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Lie.OfAssociative
+public import Mathlib.Algebra.Order.Floor.Semifield
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Data.Rat.Cast.OfScientific
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Tactic.NormNum.BigOperators
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
+public import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Calculus.MeanValue
+public import Mathlib.Analysis.SumIntegralComparisons
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open scoped _root_.Chebyshev
 

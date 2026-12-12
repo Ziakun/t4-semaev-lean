@@ -1,4 +1,8 @@
-import Mathlib.GroupTheory.SpecificGroups.Cyclic
+module
+
+public import Mathlib.GroupTheory.SpecificGroups.Cyclic
+
+@[expose] public section
 
 namespace Commons.GroupTheory.Cyclic
 

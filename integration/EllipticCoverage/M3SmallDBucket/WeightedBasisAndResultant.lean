@@ -12,7 +12,11 @@ The `6E`-monomial family used here is the triangular weighted Basis B family
 rectangle `Fin 3 × Fin (2*E)`, and the results below transfer verbatim
 from `M2PlanarBucketB` by instantiating `E ↦ 2*E`.
 -/
-import EllipticCoverage.M2PlanarBucketB.All
+module
+
+public import EllipticCoverage.M2PlanarBucketB.All
+
+@[expose] public section
 
 open scoped BigOperators
 open Matrix Finset

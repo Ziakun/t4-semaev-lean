@@ -1,4 +1,8 @@
-import Mathlib.NumberTheory.Chebyshev
+module
+
+public import Mathlib.NumberTheory.Chebyshev
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Chebyshev
 

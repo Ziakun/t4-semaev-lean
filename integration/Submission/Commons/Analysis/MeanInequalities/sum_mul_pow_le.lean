@@ -1,5 +1,9 @@
-import Mathlib.Analysis.MeanInequalitiesPow
-import Mathlib.Algebra.BigOperators.Field
+module
+
+public import Mathlib.Analysis.MeanInequalitiesPow
+public import Mathlib.Algebra.BigOperators.Field
+
+@[expose] public section
 
 namespace Commons.Analysis.MeanInequalities
 

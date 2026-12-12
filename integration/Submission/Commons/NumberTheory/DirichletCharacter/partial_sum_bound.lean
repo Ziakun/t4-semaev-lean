@@ -1,6 +1,10 @@
-import Mathlib.Analysis.CStarAlgebra.Classes
-import Mathlib.NumberTheory.DirichletCharacter.Bounds
-import Submission.Commons.NumberTheory.DirichletCharacter.prefix_periodic
+module
+
+public import Mathlib.Analysis.CStarAlgebra.Classes
+public import Mathlib.NumberTheory.DirichletCharacter.Bounds
+public import Submission.Commons.NumberTheory.DirichletCharacter.prefix_periodic
+
+@[expose] public section
 
 open scoped BigOperators
 set_option autoImplicit false

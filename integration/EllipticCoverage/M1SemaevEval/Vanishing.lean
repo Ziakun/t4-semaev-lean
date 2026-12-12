@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import EllipticCoverage.M1SemaevEval.WeightedDegreeAndBox
-import Mathlib.Data.Finset.NatAntidiagonal
+module
+
+public import EllipticCoverage.M1SemaevEval.WeightedDegreeAndBox
+public import Mathlib.Data.Finset.NatAntidiagonal
+
+@[expose] public section
 
 namespace EllipticCoverage.M1SemaevEval
 
@@ -155,6 +159,7 @@ lemma polyWdeg0_add_le (w : σ → ℕ) (p q : Polynomial (MvPolynomial σ ℤ))
   unfold polyWdeg0
   refine Finset.sup_le_iff.mpr ?_
   intro k hk
+  rw [Polynomial.coeff_add]
   refine (wdeg_add_le w (p.coeff k) (q.coeff k)).trans ?_
   exact max_le
     (le_trans (wdeg_coeff_le_polyWdeg0 w p k) (le_max_left _ _))
@@ -687,7 +692,7 @@ lemma natDegree_embedQ_le (m : ℕ) :
     (embedQVar (m + 4)) (polyWdeg_embedQVar_zero_singleX2 m) S3).trans ?_
   exact s3_wdeg_singleX2_le
 
-private lemma k_succ_le_of_le_sub_three {N k : ℕ} (hN : 3 ≤ N) (hk : k ≤ N - 3) :
+lemma k_succ_le_of_le_sub_three {N k : ℕ} (hN : 3 ≤ N) (hk : k ≤ N - 3) :
     k + 1 ≤ N := by omega
 
 theorem Sn_eq_zero_of_sum_zero (N : ℕ) (hN : 3 ≤ N)

@@ -1,5 +1,9 @@
-import Mathlib.Algebra.BigOperators.Intervals
-import Mathlib.Data.Complex.Basic
+module
+
+public import Mathlib.Algebra.BigOperators.Intervals
+public import Mathlib.Data.Complex.Basic
+
+@[expose] public section
 
 open Finset
 open scoped BigOperators

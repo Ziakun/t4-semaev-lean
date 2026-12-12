@@ -1,7 +1,11 @@
 -- SPDX-License-Identifier: Apache-2.0
-import EllipticCoverage.M2PlanarBucketB.BasisBBezoutBound
-import EllipticCoverage.M2PlanarBucketB.RankAmplification
-import EllipticCoverage.M2PlanarBucketB.HenselAndBucket
+module
+
+public import EllipticCoverage.M2PlanarBucketB.BasisBBezoutBound
+public import EllipticCoverage.M2PlanarBucketB.RankAmplification
+public import EllipticCoverage.M2PlanarBucketB.HenselAndBucket
+
+@[expose] public section
 
 /-!
 # Basis B: from vanishing maximal minors to a Bezout bound

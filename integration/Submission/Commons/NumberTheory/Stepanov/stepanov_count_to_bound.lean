@@ -1,7 +1,11 @@
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Data.Int.Star
-import Mathlib.Data.Nat.Cast.Order.Field
+module
+
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Data.Int.Star
+public import Mathlib.Data.Nat.Cast.Order.Field
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Stepanov
 

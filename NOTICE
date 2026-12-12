@@ -64,3 +64,19 @@ and after adaptation. Two upstream files were modified.
 The two patches have already been applied. The original notices are retained
 verbatim as records of their upstream distributions. References there to
 files outside the selected module closure describe those distributions.
+
+Modular T4 distribution
+-----------------------
+
+The `t4-source-v1` tag preserves the original formal source tree described
+above. In the adapted project, T4Complete.lean is the public entry point and
+T4/ contains the proof stages of the original combined module. Challenge.lean
+restates the mathematical definitions from T4 and EllipticCoverage in a
+Mathlib-only module. Solution.lean applies the three proofs from T4.
+See provenance/patches/modulePort.md for the changes. The upstream version
+pins, code credits and licence files above apply to the adapted tree as well.
+
+The verification scripts check-lean-sources.py, validate-formalization.rb and
+verify-comparator.sh are derived from PalomarRegistry/PalomarTemplate at
+2891de4c48955af824969a263d31b25e7a9a1406 under Apache-2.0.
+https://github.com/PalomarRegistry/PalomarTemplate

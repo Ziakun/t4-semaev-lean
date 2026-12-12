@@ -1,11 +1,15 @@
-import Mathlib
-import Submission.Commons.Algebra.Polynomial.hasseDeriv_mul_X_pow_prime_pow
-import Submission.Commons.Algebra.Polynomial.hasseDeriv_mul_pow_degree
-import Submission.Commons.FieldTheory.Kummer.binomial_irreducible_iff_forall_prime
-import Submission.Commons.NumberTheory.Stepanov.stevanov_count_gpow
-import Submission.Commons.NumberTheory.Stepanov.gpow_main_g0
-import Submission.Commons.NumberTheory.Stepanov.stepanov_numerics
-import Submission.Commons.NumberTheory.Stepanov.stepanov_count_to_bound
+module
+
+public import Mathlib
+public import Submission.Commons.Algebra.Polynomial.hasseDeriv_mul_X_pow_prime_pow
+public import Submission.Commons.Algebra.Polynomial.hasseDeriv_mul_pow_degree
+public import Submission.Commons.FieldTheory.Kummer.binomial_irreducible_iff_forall_prime
+public import Submission.Commons.NumberTheory.Stepanov.stevanov_count_gpow
+public import Submission.Commons.NumberTheory.Stepanov.gpow_main_g0
+public import Submission.Commons.NumberTheory.Stepanov.stepanov_numerics
+public import Submission.Commons.NumberTheory.Stepanov.stepanov_count_to_bound
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Stepanov
 

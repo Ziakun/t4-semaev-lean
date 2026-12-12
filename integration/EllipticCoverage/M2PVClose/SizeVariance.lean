@@ -1,9 +1,13 @@
 -- SPDX-License-Identifier: Apache-2.0
-import EllipticCoverage.M2PVClose.HarmonicPV
-import EllipticCoverage.M2PVClose.JacobiPrimitive
-import Mathlib.NumberTheory.ArithmeticFunction.Moebius
-import Mathlib.NumberTheory.ArithmeticFunction.Zeta
-import Mathlib.NumberTheory.Divisors
+module
+
+public import EllipticCoverage.M2PVClose.HarmonicPV
+public import EllipticCoverage.M2PVClose.JacobiPrimitive
+public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
+public import Mathlib.NumberTheory.ArithmeticFunction.Zeta
+public import Mathlib.NumberTheory.Divisors
+
+@[expose] public section
 
 /-!
 # Algebraic reduction of the size-variance second moment

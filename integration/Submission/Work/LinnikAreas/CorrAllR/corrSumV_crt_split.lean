@@ -1,7 +1,11 @@
-import Mathlib
-import Submission.Work.LinnikAreas.CorrAllR.Defs
-import Submission.Commons.NumberTheory.DirichletCharacter.primitive_factor_coprime
-import Submission.Commons.NumberTheory.DirichletCharacter.burgess_moment_squarefree_r2
+module
+
+public import Mathlib
+public import Submission.Work.LinnikAreas.CorrAllR.Defs
+public import Submission.Commons.NumberTheory.DirichletCharacter.primitive_factor_coprime
+public import Submission.Commons.NumberTheory.DirichletCharacter.burgess_moment_squarefree_r2
+
+@[expose] public section
 
 open Finset
 open scoped BigOperators

@@ -1,6 +1,10 @@
-import Mathlib
-import Submission.Work.LinnikAreas.CorrAllR.DefsSq
-import Submission.Commons.NumberTheory.DirichletCharacter.primesq_weil_bound
+module
+
+public import Mathlib
+public import Submission.Work.LinnikAreas.CorrAllR.DefsSq
+public import Submission.Commons.NumberTheory.DirichletCharacter.primesq_weil_bound
+
+@[expose] public section
 
 namespace Work.LinnikAreas.CorrAllR
 

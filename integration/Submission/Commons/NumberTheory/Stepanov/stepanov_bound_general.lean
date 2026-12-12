@@ -1,14 +1,18 @@
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.Normed.Ring.Lemmas
-import Mathlib.Data.Nat.Cast.Order.Field
-import Mathlib.Data.Rat.Star
-import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
-import Mathlib.Order.CompletePartialOrder
-import Mathlib.RingTheory.PicardGroup
-import Mathlib.RingTheory.TotallySplit
-import Submission.Commons.NumberTheory.Stepanov.kopparty_sq_nonvanishing
-import Submission.Commons.NumberTheory.Stepanov.ncard_points_superelliptic
-import Submission.Commons.NumberTheory.Stepanov.hasseDeriv_eval_X_pow_card
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Normed.Ring.Lemmas
+public import Mathlib.Data.Nat.Cast.Order.Field
+public import Mathlib.Data.Rat.Star
+public import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
+public import Mathlib.Order.CompletePartialOrder
+public import Mathlib.RingTheory.PicardGroup
+public import Mathlib.RingTheory.TotallySplit
+public import Submission.Commons.NumberTheory.Stepanov.kopparty_sq_nonvanishing
+public import Submission.Commons.NumberTheory.Stepanov.ncard_points_superelliptic
+public import Submission.Commons.NumberTheory.Stepanov.hasseDeriv_eval_X_pow_card
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Stepanov
 
@@ -189,7 +193,7 @@ lemma not_const_mul_sq_of_separable (g : Polynomial F) (hsep : g.Separable) (hde
 
 /-! ## The cofactors `w i` with `hasseDeriv i (g^u) = g^(u-i) * w i` -/
 
-private lemma hasseDeriv_pow_factor_aux {F : Type*} [Field F] (g : Polynomial F) (hg : g ≠ 0)
+lemma hasseDeriv_pow_factor_aux {F : Type*} [Field F] (g : Polynomial F) (hg : g ≠ 0)
     (_hd : 1 ≤ g.natDegree) (u i : ℕ) (hi : i ≤ u) :
     ∃ w : Polynomial F, Polynomial.hasseDeriv i (g ^ u) = g ^ (u - i) * w ∧
       w.natDegree ≤ i * g.natDegree := by
@@ -240,7 +244,7 @@ private lemma hasseDeriv_pow_factor_aux {F : Type*} [Field F] (g : Polynomial F)
     omega
 
 /-- The cofactor `w` in `hasseDeriv i (g^u) = g^(u-i) * w`. -/
-private noncomputable def wcoef {F : Type*} [Field F] (g : Polynomial F) (hg : g ≠ 0)
+noncomputable def wcoef {F : Type*} [Field F] (g : Polynomial F) (hg : g ≠ 0)
     (hd : 1 ≤ g.natDegree) (u i : ℕ) : Polynomial F :=
   if h : i ≤ u then Classical.choose (hasseDeriv_pow_factor_aux g hg hd u i h) else 0
 

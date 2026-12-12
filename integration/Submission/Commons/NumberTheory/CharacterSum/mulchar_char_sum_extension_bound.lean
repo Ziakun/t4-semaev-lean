@@ -1,8 +1,12 @@
-import Mathlib
-import Submission.Commons.NumberTheory.Stepanov.superelliptic_char_sum_bound
-import Submission.Commons.FieldTheory.FiniteField.pow_card_sub_one_div_eq_one_iff
-import Submission.Commons.NumberTheory.CharacterSum.superelliptic_point_card
-import Submission.Commons.FieldTheory.FiniteField.not_const_mul_pow_map
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.Stepanov.superelliptic_char_sum_bound
+public import Submission.Commons.FieldTheory.FiniteField.pow_card_sub_one_div_eq_one_iff
+public import Submission.Commons.NumberTheory.CharacterSum.superelliptic_point_card
+public import Submission.Commons.FieldTheory.FiniteField.not_const_mul_pow_map
+
+@[expose] public section
 
 set_option linter.unusedSectionVars false
 set_option linter.style.haveILetI false

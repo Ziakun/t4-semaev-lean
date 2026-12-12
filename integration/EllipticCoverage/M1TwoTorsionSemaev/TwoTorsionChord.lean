@@ -1,8 +1,12 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula
-import Mathlib.NumberTheory.Divisors
-import Mathlib.Tactic
+module
+
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula
+public import Mathlib.NumberTheory.Divisors
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # The 2-torsion chord/tangent identity

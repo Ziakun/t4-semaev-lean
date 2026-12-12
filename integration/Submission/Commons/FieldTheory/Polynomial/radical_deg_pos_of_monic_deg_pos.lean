@@ -1,5 +1,9 @@
-import Mathlib
-import Submission.Commons.FieldTheory.Polynomial.monic_index_ge_card_le
+module
+
+public import Mathlib
+public import Submission.Commons.FieldTheory.Polynomial.monic_index_ge_card_le
+
+@[expose] public section
 
 open Polynomial
 

@@ -1,4 +1,8 @@
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 /-!
 # Counting `Fin (r+r) → Fin H` functions with no singleton fibre

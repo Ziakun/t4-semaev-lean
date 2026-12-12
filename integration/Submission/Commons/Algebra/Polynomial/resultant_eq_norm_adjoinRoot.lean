@@ -1,8 +1,12 @@
-import Mathlib.RingTheory.Henselian
-import Mathlib.RingTheory.Norm.Defs
-import Mathlib.RingTheory.Polynomial.Resultant.Basic
-import Mathlib.RingTheory.RegularLocalRing.Defs
-import Mathlib.RingTheory.SimpleRing.Principal
+module
+
+public import Mathlib.RingTheory.Henselian
+public import Mathlib.RingTheory.Norm.Defs
+public import Mathlib.RingTheory.Polynomial.Resultant.Basic
+public import Mathlib.RingTheory.RegularLocalRing.Defs
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 set_option linter.style.haveILetI false
 

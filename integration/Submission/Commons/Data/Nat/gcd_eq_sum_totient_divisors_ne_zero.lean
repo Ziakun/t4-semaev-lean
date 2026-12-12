@@ -1,4 +1,8 @@
-import Mathlib.Data.Nat.Totient
+module
+
+public import Mathlib.Data.Nat.Totient
+
+@[expose] public section
 
 namespace Commons.Data.Nat
 

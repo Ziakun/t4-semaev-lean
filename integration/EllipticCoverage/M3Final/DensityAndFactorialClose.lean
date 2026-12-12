@@ -22,12 +22,16 @@ The remaining gap of the paper's `prop:size` — replacing the crude
 Pólya–Vinogradov off-diagonal bound in `curve_bucket_second_moment_le` by a
 Burgess-type input — is **not** bridged here; see `README.md`.
 -/
-import EllipticCoverage.M3Final.SizeChebyshevClose
-import EllipticCoverage.M3DensityAssembly.NaturalPrimeDensity
-import EllipticCoverage.M3DensityAssembly.DyadicDensityTransfer
-import EllipticCoverage.M3DensityAssembly.DyadicBlockSum
-import EllipticCoverage.M3DensityAssembly.FactorialAndExtraTheorems
-import Mathlib.Analysis.SpecialFunctions.Stirling
+module
+
+public import EllipticCoverage.M3Final.SizeChebyshevClose
+public import EllipticCoverage.M3DensityAssembly.NaturalPrimeDensity
+public import EllipticCoverage.M3DensityAssembly.DyadicDensityTransfer
+public import EllipticCoverage.M3DensityAssembly.DyadicBlockSum
+public import EllipticCoverage.M3DensityAssembly.FactorialAndExtraTheorems
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+
+@[expose] public section
 
 namespace EllipticCoverage.M3Final
 

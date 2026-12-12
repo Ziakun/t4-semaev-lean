@@ -1,11 +1,15 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib
-import EllipticCoverage.M4Semaev.SemaevBiconditional
-import EllipticCoverage.M4Char0.BlockCountLemmas
-import EllipticCoverage.M4Core.CurveModel
-import EllipticCoverage.M3Char0Dyadic.DyadicEnergy
-import EllipticCoverage.M3Final.SizeChebyshevClose
-import EllipticCoverage.M1CleanTransfer.WordTransfer
+module
+
+public import Mathlib
+public import EllipticCoverage.M4Semaev.SemaevBiconditional
+public import EllipticCoverage.M4Char0.BlockCountLemmas
+public import EllipticCoverage.M4Core.CurveModel
+public import EllipticCoverage.M3Char0Dyadic.DyadicEnergy
+public import EllipticCoverage.M3Final.SizeChebyshevClose
+public import EllipticCoverage.M1CleanTransfer.WordTransfer
+
+@[expose] public section
 
 open Finset
 open scoped BigOperators
@@ -224,8 +228,7 @@ noncomputable def pointX {A B : ℤ} {p u X : ℕ} [Fact p.Prime]
     (P : (M4Core.shortWeierstrassMod p (A * (u : ℤ) ^ 4) (B * (u : ℤ) ^ 6)).Point) : ℤ :=
   if h : P ∈ M4Core.dilatedIntervalPoints A B p u X then
     Classical.choose
-      ((M4Core.mem_intervalPoints_iff p (A * (u : ℤ) ^ 4) (B * (u : ℤ) ^ 6) X).mp
-        (by simpa only [M4Core.dilatedIntervalPoints] using h))
+      ((M4Core.mem_intervalPoints_iff p (A * (u : ℤ) ^ 4) (B * (u : ℤ) ^ 6) X).mp h)
   else 0
 
 noncomputable def pointY {A B : ℤ} {p u X : ℕ} [Fact p.Prime]
@@ -233,8 +236,7 @@ noncomputable def pointY {A B : ℤ} {p u X : ℕ} [Fact p.Prime]
   if h : P ∈ M4Core.dilatedIntervalPoints A B p u X then
     Classical.choose
       (Classical.choose_spec
-        ((M4Core.mem_intervalPoints_iff p (A * (u : ℤ) ^ 4) (B * (u : ℤ) ^ 6) X).mp
-          (by simpa only [M4Core.dilatedIntervalPoints] using h))).2
+        ((M4Core.mem_intervalPoints_iff p (A * (u : ℤ) ^ 4) (B * (u : ℤ) ^ 6) X).mp h)).2
   else 0
 
 lemma pointX_mem {A B : ℤ} {p u X : ℕ} [Fact p.Prime]

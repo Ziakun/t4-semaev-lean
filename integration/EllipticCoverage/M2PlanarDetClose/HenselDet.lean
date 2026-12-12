@@ -1,17 +1,21 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Tactic
-import Mathlib.Data.Int.ModEq
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Data.Int.GCD
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Group.Finset.Pi
-import Mathlib.Data.Matrix.Mul
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.Algebra.Polynomial.Eval.Defs
-import Mathlib.Algebra.Polynomial.Basic
-import Mathlib.Data.Finset.Sort
-import Mathlib.Data.Fin.Basic
-import Mathlib.Data.ZMod.Basic
+module
+
+public import Mathlib.Tactic
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Data.Int.GCD
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.BigOperators.Group.Finset.Pi
+public import Mathlib.Data.Matrix.Mul
+public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+public import Mathlib.Algebra.Polynomial.Eval.Defs
+public import Mathlib.Algebra.Polynomial.Basic
+public import Mathlib.Data.Finset.Sort
+public import Mathlib.Data.Fin.Basic
+public import Mathlib.Data.ZMod.Basic
+
+@[expose] public section
 /-!
 # Hensel lifting and the generalized monomial determinant divisibility (G1)
 

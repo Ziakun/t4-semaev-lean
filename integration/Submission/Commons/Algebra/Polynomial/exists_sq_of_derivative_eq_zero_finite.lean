@@ -1,6 +1,10 @@
-import Mathlib.Algebra.CharP.Reduced
-import Mathlib.Algebra.Polynomial.Expand
-import Mathlib.RingTheory.SimpleRing.Principal
+module
+
+public import Mathlib.Algebra.CharP.Reduced
+public import Mathlib.Algebra.Polynomial.Expand
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 namespace Commons.Algebra.Polynomial
 

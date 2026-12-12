@@ -1,5 +1,9 @@
-import Mathlib
-import Submission.Commons.FieldTheory.Kummer.binomial_irreducible_iff_forall_prime
+module
+
+public import Mathlib
+public import Submission.Commons.FieldTheory.Kummer.binomial_irreducible_iff_forall_prime
+
+@[expose] public section
 
 /-!
 # A Kummer-theoretic consequence of a low-degree factor of `X ^ e - y`

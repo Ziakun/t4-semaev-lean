@@ -1,5 +1,9 @@
-import Mathlib.RingTheory.IntegralDomain
-import Mathlib.RingTheory.SimpleRing.Principal
+module
+
+public import Mathlib.RingTheory.IntegralDomain
+public import Mathlib.RingTheory.SimpleRing.Principal
+
+@[expose] public section
 
 namespace Commons.FieldTheory.FiniteField
 

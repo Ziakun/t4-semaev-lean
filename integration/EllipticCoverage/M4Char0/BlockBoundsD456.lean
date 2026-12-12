@@ -3,10 +3,14 @@
 Copyright (c) 2026 The EllipticCoverage contributors.
 Released under Apache-2.0 license.
 -/
-import EllipticCoverage.M4Char0.BlockCountLemmas
-import EllipticCoverage.M4Bucket.ScaledBucket
-import Submission.Commons.NumberTheory.DivisorBound.card_divisors_le_rpow
-import Mathlib.Tactic
+module
+
+public import EllipticCoverage.M4Char0.BlockCountLemmas
+public import EllipticCoverage.M4Bucket.ScaledBucket
+public import Submission.Commons.NumberTheory.DivisorBound.card_divisors_le_rpow
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Exact D4/D5/D6 single-block bounds (characteristic zero)

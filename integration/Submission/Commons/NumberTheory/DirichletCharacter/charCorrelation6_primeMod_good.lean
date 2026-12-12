@@ -1,6 +1,10 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.weil_local_bound
-import Submission.Commons.Algebra.Polynomial.mult_modEq_of_const_mul_pow
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.weil_local_bound
+public import Submission.Commons.Algebra.Polynomial.mult_modEq_of_const_mul_pow
+
+@[expose] public section
 
 /-!
 # The `Fin 3` "correlation" bound in the non-degenerate (good) case

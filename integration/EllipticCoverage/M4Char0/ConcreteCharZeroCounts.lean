@@ -3,18 +3,22 @@
 Copyright (c) 2026 The EllipticCoverage contributors.
 Released under Apache-2.0 license.
 -/
-import EllipticCoverage.M4Char0.BlockCountLemmas
-import EllipticCoverage.M4Char0.BlockBoundsD456
-import EllipticCoverage.M4Char0.BlockBoundsD56
-import EllipticCoverage.M2SizeVarianceModel.SecondMoment
-import EllipticCoverage.M1TwoTorsionSemaev.TwoTorsionChord
-import EllipticCoverage.M3Char0Dyadic.CharZeroRelations
-import Mathlib.Order.Partition.Finpartition
-import Mathlib.Data.Nat.Factorial.DoubleFactorial
-import Mathlib.Algebra.Ring.Int.Units
-import Mathlib.GroupTheory.GroupAction.Basic
-import Mathlib.FieldTheory.AlgebraicClosure
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+module
+
+public import EllipticCoverage.M4Char0.BlockCountLemmas
+public import EllipticCoverage.M4Char0.BlockBoundsD456
+public import EllipticCoverage.M4Char0.BlockBoundsD56
+public import EllipticCoverage.M2SizeVarianceModel.SecondMoment
+public import EllipticCoverage.M1TwoTorsionSemaev.TwoTorsionChord
+public import EllipticCoverage.M3Char0Dyadic.CharZeroRelations
+public import Mathlib.Order.Partition.Finpartition
+public import Mathlib.Data.Nat.Factorial.DoubleFactorial
+public import Mathlib.Algebra.Ring.Int.Units
+public import Mathlib.GroupTheory.GroupAction.Basic
+public import Mathlib.FieldTheory.AlgebraicClosure
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+
+@[expose] public section
 
 noncomputable section
 open Finset
@@ -424,7 +428,7 @@ private theorem apply_ne_and_ne_iff (D : PerfectMatching α) {a b : α} (hab : D
 
 def restrict (D : PerfectMatching α) {a b : α} (hab : D.val a = b) :
     PerfectMatching {x : α // x ≠ a ∧ x ≠ b} :=
-  ⟨D.val.subtypePerm (apply_ne_and_ne_iff D hab), fun x => Subtype.ext (D.apply_apply x.val),
+  ⟨D.val.subtypePerm (by exact apply_ne_and_ne_iff D hab), fun x => Subtype.ext (D.apply_apply x.val),
     fun x h => D.apply_ne x.val (congrArg Subtype.val h)⟩
 
 @[simp]
@@ -436,22 +440,22 @@ section Extend
 variable [DecidableEq α]
 variable {a b : α}
 
-private def extendPerm (E : PerfectMatching {x : α // x ≠ a ∧ x ≠ b}) : Equiv.Perm α :=
+def extendPerm (E : PerfectMatching {x : α // x ≠ a ∧ x ≠ b}) : Equiv.Perm α :=
   Equiv.swap a b * Equiv.Perm.ofSubtype E.val
 
-private theorem extendPerm_apply_of_mem (E : PerfectMatching {x : α // x ≠ a ∧ x ≠ b}) {x : α}
+theorem extendPerm_apply_of_mem (E : PerfectMatching {x : α // x ≠ a ∧ x ≠ b}) {x : α}
     (hx : x ≠ a ∧ x ≠ b) : extendPerm E x = (E.val ⟨x, hx⟩ : α) := by
   have hmem : Equiv.Perm.ofSubtype E.val x = (E.val ⟨x, hx⟩ : α) :=
     Equiv.Perm.ofSubtype_apply_of_mem E.val hx
   have hne := (E.val ⟨x, hx⟩).2
   rw [extendPerm, Equiv.Perm.mul_apply, hmem, Equiv.swap_apply_of_ne_of_ne hne.1 hne.2]
 
-private theorem extendPerm_apply_left (E : PerfectMatching {x : α // x ≠ a ∧ x ≠ b}) :
+theorem extendPerm_apply_left (E : PerfectMatching {x : α // x ≠ a ∧ x ≠ b}) :
     extendPerm E a = b := by
   rw [extendPerm, Equiv.Perm.mul_apply,
     Equiv.Perm.ofSubtype_apply_of_not_mem E.val (by simp), Equiv.swap_apply_left]
 
-private theorem extendPerm_apply_right (E : PerfectMatching {x : α // x ≠ a ∧ x ≠ b}) :
+theorem extendPerm_apply_right (E : PerfectMatching {x : α // x ≠ a ∧ x ≠ b}) :
     extendPerm E b = a := by
   rw [extendPerm, Equiv.Perm.mul_apply,
     Equiv.Perm.ofSubtype_apply_of_not_mem E.val (by simp), Equiv.swap_apply_right]

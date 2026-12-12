@@ -1,11 +1,15 @@
-import Mathlib
-import Submission.Commons.NumberTheory.DirichletCharacter.primitive_factor_coprime
-import Submission.Commons.NumberTheory.DirichletCharacter.primitive_factor_coprime_order
-import Submission.Commons.NumberTheory.DirichletCharacter.weil_bound_poly
-import Submission.Commons.NumberTheory.DirichletCharacter.burgess_moment_prime
-import Submission.Commons.NumberTheory.DirichletCharacter.charSum_product_poly_weil
-import Submission.Commons.NumberTheory.DirichletCharacter.lcm_gcd_count_sqfree
-import Submission.Commons.Algebra.Polynomial.mult_modEq_of_const_mul_pow
+module
+
+public import Mathlib
+public import Submission.Commons.NumberTheory.DirichletCharacter.primitive_factor_coprime
+public import Submission.Commons.NumberTheory.DirichletCharacter.primitive_factor_coprime_order
+public import Submission.Commons.NumberTheory.DirichletCharacter.weil_bound_poly
+public import Submission.Commons.NumberTheory.DirichletCharacter.burgess_moment_prime
+public import Submission.Commons.NumberTheory.DirichletCharacter.charSum_product_poly_weil
+public import Submission.Commons.NumberTheory.DirichletCharacter.lcm_gcd_count_sqfree
+public import Submission.Commons.Algebra.Polynomial.mult_modEq_of_const_mul_pow
+
+@[expose] public section
 
 open Finset
 open scoped BigOperators

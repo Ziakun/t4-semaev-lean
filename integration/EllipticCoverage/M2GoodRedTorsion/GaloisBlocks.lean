@@ -10,12 +10,16 @@ in the elliptic-coverage paper: blocks indexed by quadratic characters are
 killed by the group order, hence are 2-primary torsion.
 -/
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.Ring.Units
-import Mathlib.Algebra.Group.Action.Basic
-import Mathlib.Algebra.Module.Basic
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+public import Mathlib.Algebra.Ring.Units
+public import Mathlib.Algebra.Group.Action.Basic
+public import Mathlib.Algebra.Module.Basic
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open scoped BigOperators
 

@@ -11,7 +11,11 @@ geometric domination of the factorial tail
 `∑_{m = m0}^{M} 16^m · log P / m!` by twice its first term, valid once
 `m0 ≥ 32` (so that the term ratio `16 / (m+1)` is at most `1/2`).
 -/
-import Mathlib
+module
+
+public import Mathlib
+
+@[expose] public section
 
 namespace EllipticCoverage.M3DensityAssembly
 

@@ -1,6 +1,10 @@
-import Mathlib.Algebra.Order.Ring.Star
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.NumberTheory.Harmonic.Bounds
+module
+
+public import Mathlib.Algebra.Order.Ring.Star
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.NumberTheory.Harmonic.Bounds
+
+@[expose] public section
 
 namespace Commons.NumberTheory.Gcd
 

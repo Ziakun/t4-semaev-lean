@@ -1,6 +1,10 @@
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.Algebra.Polynomial.Roots
-import Mathlib.Tactic
+module
+
+public import Mathlib.Algebra.Polynomial.Roots
+public import Mathlib.Tactic
+
+@[expose] public section
 
 /-!
 # Bezout count for the weighted planar cubic

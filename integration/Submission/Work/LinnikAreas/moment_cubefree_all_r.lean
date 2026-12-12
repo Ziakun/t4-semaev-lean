@@ -1,12 +1,16 @@
-import Mathlib
-import Submission.Work.LinnikAreas.CorrAllR.Defs
-import Submission.Work.LinnikAreas.charCorrelation_allR_cubefree
-import Submission.Work.LinnikAreas.nosingleton_value_count
-import Submission.Work.LinnikAreas.CorrAllR.sum_Ww_eq_pow
-import Submission.Commons.NumberTheory.DirichletCharacter.burgess_moment_cubefree_r3
-import Submission.Commons.NumberTheory.Divisors.sum_gcd_le_of_pos
-import Submission.Work.LinnikAreas.CorrAllR.final_arith
-import Submission.Commons.NumberTheory.DirichletCharacter.burgess_moment_squarefree_r2
+module
+
+public import Mathlib
+public import Submission.Work.LinnikAreas.CorrAllR.Defs
+public import Submission.Work.LinnikAreas.charCorrelation_allR_cubefree
+public import Submission.Work.LinnikAreas.nosingleton_value_count
+public import Submission.Work.LinnikAreas.CorrAllR.sum_Ww_eq_pow
+public import Submission.Commons.NumberTheory.DirichletCharacter.burgess_moment_cubefree_r3
+public import Submission.Commons.NumberTheory.Divisors.sum_gcd_le_of_pos
+public import Submission.Work.LinnikAreas.CorrAllR.final_arith
+public import Submission.Commons.NumberTheory.DirichletCharacter.burgess_moment_squarefree_r2
+
+@[expose] public section
 
 /-!
 # The `2r`-th moment of Dirichlet character sums over intervals, cube-free moduli

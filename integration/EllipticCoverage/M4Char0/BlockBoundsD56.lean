@@ -2,8 +2,12 @@
 /-
 SPDX-License-Identifier: Apache-2.0
 -/
-import EllipticCoverage.M4Char0.BlockBoundsD456
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
+module
+
+public import EllipticCoverage.M4Char0.BlockBoundsD456
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+
+@[expose] public section
 
 noncomputable section
 open Finset

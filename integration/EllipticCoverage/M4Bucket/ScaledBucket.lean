@@ -3,16 +3,20 @@
 Copyright (c) 2026 The EllipticCoverage contributors.
 Released under Apache-2.0 license.
 -/
-import CCDN.Plane.Bezout
-import CCDN.Plane.CurveCount
-import CCDN.Determinant.BlockDeterminant
-import CCDN.Determinant.SingularDeterminant
-import Mertens
-import EllipticCoverage.M3SmallDBucket.WeightedBasisAndResultant
-import EllipticCoverage.M2PlanarBucketUncond.GoodPrimeAndBucket
-import EllipticCoverage.M3Char0Dyadic.CharZeroRelations
-import EllipticCoverage.M3Char0Dyadic.DyadicEnergy
-import EllipticCoverage.M2SizeVarianceModel.SecondMoment
+module
+
+public import CCDN.Plane.Bezout
+public import CCDN.Plane.CurveCount
+public import CCDN.Determinant.BlockDeterminant
+public import CCDN.Determinant.SingularDeterminant
+public import Mertens
+public import EllipticCoverage.M3SmallDBucket.WeightedBasisAndResultant
+public import EllipticCoverage.M2PlanarBucketUncond.GoodPrimeAndBucket
+public import EllipticCoverage.M3Char0Dyadic.CharZeroRelations
+public import EllipticCoverage.M3Char0Dyadic.DyadicEnergy
+public import EllipticCoverage.M2SizeVarianceModel.SecondMoment
+
+@[expose] public section
 
 /-!
 # Unconditional M(3) Squareclass Bucket Bounds and Energy Wiring
@@ -1117,7 +1121,7 @@ lemma sum_log_div_primeFactors_le (B : ℕ) (hB : 1 ≤ B) :
 
 /-- Convergent tail bound: `∑_{p ≤ k} log p / (p * √p)` is uniformly bounded by an absolute
 constant `4 * ∑' n : ℕ, 1 / (n : ℝ) ^ (5 / 4)`. -/
-private def steTailConst : ℝ := 1467 * 4 * ∑' n : ℕ, 1 / (n : ℝ) ^ ((5 : ℝ) / 4)
+def steTailConst : ℝ := 1467 * 4 * ∑' n : ℕ, 1 / (n : ℝ) ^ ((5 : ℝ) / 4)
 
 private lemma steTailConst_nonneg : 0 ≤ steTailConst := by
   dsimp [steTailConst]

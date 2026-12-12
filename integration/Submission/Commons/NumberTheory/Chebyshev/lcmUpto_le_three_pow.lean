@@ -1,8 +1,12 @@
-import Mathlib.Algebra.Order.Star.Real
-import Mathlib.Analysis.Complex.ExponentialBounds
-import Mathlib.Analysis.Real.Pi.Bounds
-import Mathlib.Analysis.SpecialFunctions.Stirling
-import Submission.Commons.NumberTheory.Chebyshev.lcmUpto_table2500
+module
+
+public import Mathlib.Algebra.Order.Star.Real
+public import Mathlib.Analysis.Complex.ExponentialBounds
+public import Mathlib.Analysis.Real.Pi.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Stirling
+public import Submission.Commons.NumberTheory.Chebyshev.lcmUpto_table2500
+
+@[expose] public section
 
 open scoped BigOperators
 open Finset

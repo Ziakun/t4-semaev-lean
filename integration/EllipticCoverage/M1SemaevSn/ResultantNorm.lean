@@ -1,5 +1,9 @@
 -- SPDX-License-Identifier: Apache-2.0
-import EllipticCoverage.M1TwoTorsionSemaev.SemaevNorm
+module
+
+public import EllipticCoverage.M1TwoTorsionSemaev.SemaevNorm
+
+@[expose] public section
 
 /-!
 # Coefficient `ℓ¹`-norm bound for the resultant

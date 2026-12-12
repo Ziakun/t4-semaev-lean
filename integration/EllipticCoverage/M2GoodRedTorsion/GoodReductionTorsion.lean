@@ -16,10 +16,14 @@ iterated doubling (in particular, no point in the kernel has order a power
 of two). The special case `v x = -2r` is also recorded.
 -/
 -- SPDX-License-Identifier: Apache-2.0
-import Mathlib.RingTheory.Valuation.Basic
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula
-import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
-import Mathlib.Tactic
+module
+
+public import Mathlib.RingTheory.Valuation.Basic
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula
+public import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+public import Mathlib.Tactic
+
+@[expose] public section
 
 open WeierstrassCurve WeierstrassCurve.Affine
 
