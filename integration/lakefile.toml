@@ -1,0 +1,51 @@
+# Source dependencies for the T4 verification project.
+name = "IntervalSumsDeps"
+version = "1.0.0"
+allowNonModules = true
+
+[leanOptions]
+autoImplicit = false
+warningAsError = true
+maxRecDepth = 4000
+
+[[require]]
+name = "mathlib"
+path = "../runtime/mathlib4"
+
+[[lean_lib]]
+name = "IEANTN"
+srcDir = "PrimeNumberTheoremAnd"
+globs = ["IEANTN.+"]
+
+[[lean_lib]]
+name = "Submission"
+leanOptions = { warningAsError = false } # Matches external upstream warning policy.
+globs = ["Submission.+"]
+
+[[lean_lib]]
+name = "CCDN"
+srcDir = "vendor/ccdn"
+globs = ["CCDN.+"]
+
+[[lean_lib]]
+name = "ArithmeticHeights"
+srcDir = "vendor/ccdn"
+globs = ["ArithmeticHeights.+"]
+
+[[lean_lib]]
+name = "Mertens"
+srcDir = "vendor/ccdn"
+
+[[lean_lib]]
+name = "LeanEval"
+leanOptions = { warningAsError = false } # Matches compatibility snapshot warning policy.
+srcDir = "vendor/tauceti"
+globs = ["LeanEval.+"]
+
+[[lean_lib]]
+name = "TauCeti"
+globs = ["TauCeti.+"]
+
+[[lean_lib]]
+name = "EllipticCoverage"
+globs = ["EllipticCoverage.+"]

@@ -1,0 +1,18 @@
+{
+  "mathlib": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+  "lean": "4.35.0",
+  "sha256": {
+    "mathlib.tar.gz": "0b7e30024f363b0a29af119780d720430aa625bad56897faff91a9fcb9e0bdec",
+    "lean.tar.zst": "7289597a44543246c9227b8cae501767e095ce17f6d448b95fc4a8dc97268f6d",
+    "importGraph.tar.gz": "91875838f855188049316843074bef65d4217eb77deb7583859b2b1361890599",
+    "aesop.tar.gz": "cfe751d074f39c85c1b8f5f17559055fc97ba566e3e5c04f9cec7b3a2ee3d9ee",
+    "proofwidgets.tar.gz": "ecebf36cb328900ef5ad80f32b7685837ebaeedcb560a5b5bb01e1824ca50e8d",
+    "Cli.tar.gz": "a40996a648058268e0c50b562729632414d4742b83060a657c520f4475d12e01",
+    "plausible.tar.gz": "38ee06eb210766f8654488c3bef5eaab69da8973df1d3086d7e9d9acd8a62712",
+    "batteries.tar.gz": "ff42abf6afe22a336c31ebbf9b0caac33dcbcdcc63efa9a9f54d9ff8fb103730",
+    "Qq.tar.gz": "7e52ecadce6e19bef51f3953f23e7fbad8e7ea6e2e7a7220366ad188c4a84797",
+    "LeanSearchClient.tar.gz": "48a1db95bdf50539108c8c3d8d81a6055e5c1634d89d4e027884c50b085cd24c"
+  },
+  "lean_commit": "eb6cafb7290e8bd5f2937522d8d804f58f02bafc",
+  "mathlib_manifest_sha256": "6fcb8417bf0d6056cebf3c9f9bacd4569f21f3b9c571c60649150b9118b55147"
+}

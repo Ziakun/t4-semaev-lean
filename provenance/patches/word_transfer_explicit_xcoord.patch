@@ -1,0 +1,20 @@
+--- source_v401/EllipticCoverage/M1CleanTransfer/WordTransfer.lean
++++ integration/EllipticCoverage/M1CleanTransfer/WordTransfer.lean
+@@ -58,7 +58,7 @@
+   · intro hP
+     exact ⟨e.symm ⟨P, hP⟩, by simp⟩
+ 
+-lemma card_filter_enumTuple {W : Finset G} {r : ℕ} {f : Fin r → G}
++lemma card_filter_enumTuple {xCoord : G → α} {W : Finset G} {r : ℕ} {f : Fin r → G}
+     (hf : f ∈ M1FactorialWords.enumTuple W r) (a : α) :
+     (Finset.univ.filter (fun i : Fin r => xCoord (f i) = a)).card =
+       M1FactorialWords.multiplicityAt W xCoord a := by
+@@ -100,7 +100,7 @@
+         funext i
+         simp
+ 
+-lemma abscissaMultiplicity_signedPair {W₁ W₂ : Finset G} {r : ℕ}
++lemma abscissaMultiplicity_signedPair {xCoord : G → α} {W₁ W₂ : Finset G} {r : ℕ}
+     {f g : Fin r → G} (hx_neg : ∀ P : G, xCoord (-P) = xCoord P)
+     (hf : (f, g) ∈ M1FactorialWords.signedPairs W₁ W₂ r) (a : α) :
+     abscissaMultiplicity (f, g) xCoord a =

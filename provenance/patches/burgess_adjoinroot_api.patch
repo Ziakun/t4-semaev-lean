@@ -1,0 +1,42 @@
+--- a/Submission/Commons/NumberTheory/DirichletCharacter/irreducible_power_reduction.lean
++++ b/Submission/Commons/NumberTheory/DirichletCharacter/irreducible_power_reduction.lean
+@@ -198,6 +198,30 @@
+ 
+ open Polynomial IntermediateField
+ 
++-- Audit compatibility adaptation: replaces the old universal-field API.
++-- This is our separately verified lemma, not the unpublished author patch.
++universe u_focus16
++
++private theorem adjoinRoot_square_composition_compat {K : Type u_focus16} [Field K]
++    {n : ℕ} {a : K}
++    (hm : Irreducible (X ^ 2 - C a))
++    (hn : ∀ (E : Type u_focus16) [Field E] [Algebra K E] (x : E),
++      minpoly K x = X ^ 2 - C a →
++        Irreducible (X ^ n - C (AdjoinSimple.gen K x))) :
++    Irreducible (X ^ (n * 2) - C a) := by
++  let : Fact (Irreducible (X ^ 2 - C a)) := ⟨hm⟩
++  apply X_pow_mul_sub_C_irreducible hm
++  have hx : minpoly K (AdjoinRoot.root (X ^ 2 - C a)) = X ^ 2 - C a := by
++    rw [AdjoinRoot.minpoly_root hm.ne_zero,
++      (monic_X_pow_sub_C a (by norm_num : (2 : ℕ) ≠ 0)).leadingCoeff]
++    simp
++  have hroot := hn (AdjoinRoot (X ^ 2 - C a)) (AdjoinRoot.root (X ^ 2 - C a)) hx
++  let e : K⟮AdjoinRoot.root (X ^ 2 - C a)⟯ ≃ₐ[K] AdjoinRoot (X ^ 2 - C a) :=
++    (IntermediateField.equivOfEq (IntermediateField.adjoin_root_eq_top _)).trans
++      IntermediateField.topEquiv
++  simpa [Polynomial.mapEquiv_apply, e] using hroot.map (Polynomial.mapEquiv e.toRingEquiv)
++
++
+ private theorem capelli_aux :
+     ∀ (n : ℕ) (K : Type*) [Field K] (a : K), 1 ≤ n →
+       (∀ q : ℕ, q.Prime → q ∣ n → ∀ b : K, b ^ q ≠ a) →
+@@ -215,7 +239,7 @@
+         rw [hn'def]
+         exact Nat.div_pos (Nat.le_of_dvd (by omega) h2n) (by norm_num)
+       have hIrr : Irreducible (Polynomial.X ^ (n' * 2) - Polynomial.C a) := by
+-        apply X_pow_mul_sub_C_irreducible (m := 2) (n := n')
++        apply adjoinRoot_square_composition_compat (n := n')
+         · exact X_pow_sub_C_irreducible_of_prime Nat.prime_two (h1 2 Nat.prime_two h2n)
+         · intro E instE instAlg x hx
+           refine IH n' ?_ (K⟮x⟯) (AdjoinSimple.gen K x) hn'_pos ?_ ?_
