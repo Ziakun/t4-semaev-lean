@@ -87,12 +87,20 @@ theorem, which then applies to an explicit choice of the number of summands.
 ### 1. A bound for fixed x-coordinates (Theorem 1, inequality (1))
 
 Fix integers $A,B$ and the curve $y^2=x^3+Ax+B$. A good prime here is a
-prime $p>3$ that does not divide $4A^3+27B^2$. For $n\ge 3$ prescribed
-integer x-coordinates, let $N=S_n(x_1,\ldots,x_n;A,B)\ne 0$. Let $k$ be
-the exponent of $p$ in the prime factorization of $|N|$.
+prime $p>3$ that does not divide $4A^3+27B^2$. Fix $n\ge 3$ integer
+x-coordinates $\mathbf{x}=(x_1,\ldots,x_n)$.
 
-**At most $2k$ ordered tuples** of affine points modulo $p$ have those
-x-coordinates in the prescribed order and sum to $O$.
+Let $R_p(\mathbf{x})$ count the ordered tuples of affine points modulo $p$ with
+these x-coordinates in the prescribed order and sum $O$. If the integer
+$N=S_n(x_1,\ldots,x_n;A,B)$ is nonzero, then
+
+$$
+R_p(\mathbf{x}) \le 2\,\mathrm{ord}_p(|N|).
+$$
+
+Here $\mathrm{ord}_p(|N|)$ is the exponent of $p$ in the prime factorization
+of $|N|$. For example, if $p$ divides $N$ but $p^2$ does not, there are
+at most two such tuples.
 
 Repeated x-coordinates are allowed. A point with $y=0$ counts once in
 its position, since it is its own negative.
