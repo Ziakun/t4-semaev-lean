@@ -1,58 +1,171 @@
-# Counting zero sums on elliptic curves by valuations of Semaev polynomials
+# Can a sum on an elliptic curve tell us which points were added?
 
-Lean formalization of three results from the manuscript by **Oleg Ziakun**.
-The local valuation bound supplies the collision estimate for the factorial
-theorem. The Lambert specialization then applies that theorem at an explicit
-order. `T4Complete` is the public import for the complete development.
+An elliptic curve has a rule for adding points. Adding points in a
+different order always gives the same answer. What happens if we change
+the points themselves?
 
-## Results
+Different choices can give the same sum. This research shows that such
+coincidences become rare when we restrict the x-coordinates to a short
+interval and choose the number of points as described below. In that
+setting, **almost every sum we can make determines the points that went
+into it**, up to their order.
 
-| Manuscript | Proof declaration | Compared declaration |
+This repository contains the paper *Counting zero sums on elliptic curves
+by valuations of Semaev polynomials* by **Oleg Ziakun** and machine-checked
+proofs of three results. Lean 4 is a proof assistant that checks each
+step of a mathematical argument against its definitions and assumptions.
+
+[Read the paper (PDF)](docs/T4%20Paper.pdf) · [LaTeX source](docs/T4Paper.tex) · [The three statements in Lean](Solution.lean) · [Reproduce the checks](#reproduction)
+
+## Two pairs, one sum
+
+Take the curve $y^2 = x^3 - x + 1$ and do arithmetic modulo 19. This means
+that we keep only the remainder after division by 19. Using the curve's
+addition rule, we can write the four-point example in the paper as two sums.
+
+| First point | Second point | Sum on the curve |
 | --- | --- | --- |
-| Theorem 1, inequality (1) | `T4.Geometric.semaev_V2` | `T4.Palomar.valuationBound` |
-| Theorem 3 | `T4.Final.theorem_factorial_unconditional_good_primes4` | `T4.Palomar.factorialAsymptotic` |
-| Corollary 7, Lambert specialization and failure of the base-sixteen criterion | `T4.Final.theorem_lambert4_unconditional` | `T4.Palomar.lambertSpecialization` |
+| (1, 1) | (2, 11) | **(2, 8)** |
+| (3, 14) | (4, 17) | **(2, 8)** |
 
-**Local bound.** For integral curve coefficients and any good prime `p > 3`,
-consider `n ≥ 3` prescribed integer abscissas `x` and their nonzero Semaev value
-`N = Sₙ(x; A, B)`. The number of ordered affine tuples with those residue
-abscissas and sum zero is at most `2 · ordₚ(|N|)`. The count allows repeated
-abscissas. A point with ordinate zero is counted once in a given slot.
-`S₃` has leading coefficient `(x₁ − x₂)²` in the third abscissa. The higher
-polynomials use fixed-degree Sylvester resultants over the integral
-multivariate coefficient ring, eliminating the intermediate abscissa before
-substituting `x`, `A` and `B`.
+All four points have x-coordinates between 1 and 4. Even in that short
+interval, at least two different pairs give the answer (2, 8).
+We call this a **collision**. Swapping the two points in a pair does
+not count as a collision.
 
-In the local proof, p-adic lifts have distinct signed sums. The reduction of
-the lifts gives a fibre count, and a Galois orbit estimate cancels the factor
-from redundant sign choices on points of order two. A root-valuation bound
-then controls the count by the valuation of the original specialization.
+This is why counting pairs can overestimate the number of distinct sums.
+The same problem arises with three or more points. To predict how many
+different sums we can make, we need to know how often collisions occur.
 
-**Factorial theorem.** Given `K > 0` and any reserve `v(p) → ∞`, the proof
-chooses one set of good primes of relative natural density one before the
-error tolerance is specified. The integer order `m` ranges from `2` to
-`K log log p`. Let `F` consist of the affine points above the interval from
-`1` to `⌊p^(1/m)⌋`. Under `m! ≥ v(p) 4^m log(2p)`, the cardinality of `mF`
-is asymptotic both to `|F|^m/m!` and to `p/m!`. Both uniqueness fractions
-tend to one, one among size-`m` multisets and one among represented targets.
-For order `r = m − 1` on the same interval, the asymptotic to `|F|^r/r!`
-and both uniqueness conclusions hold throughout the entire stated range
-of `m`. The reserve may be nonmonotone.
+## What the paper shows
 
-**Lambert specialization.** With `Λ = log log p`, the chosen order is the
-ceiling of `Λ / W₀(Λ/(4e))`, where `W₀` is the nonnegative inverse of
-`w ↦ w exp w`. Lean uses `m(0) = m(1) = m(2) = 2` to make the definition total.
-The factorial and uniqueness conclusions hold at that order and one order
-lower on the same interval and density-one set. At the rounded order, for
-every reserve tending to infinity along the naturals, the criterion with
-`16^m` eventually fails.
+**How many sums are there?** Work modulo a prime $p$. Choose $m$ points,
+allowing repeats, from the part of the curve where the x-coordinates run
+from 1 to $\lfloor p^{1/m}\rfloor$. Under the conditions below, the number
+of distinct sums is approximately $p/m!$. The factorial $m!$ counts the
+ways to reorder $m$ distinct points. Three distinct points have six possible
+orders, and all six give the same sum.
 
-The coefficient two controls the local count. The base four occurs in a
-sufficient global condition. The manuscript proves sharpness of the local
-coefficient with explicit examples, a divisibility consequence in Corollary 2,
-the unrestricted estimate (8) in Proposition 6, the broader comparisons and
-rounded-order difference in Corollary 7, and Corollary 8. The table defines
-the scope of this submission. The optimal global exponential base remains open.
+**How often is the answer unique?** As $p$ grows, two proportions approach
+100%. Almost every unordered choice of points gives a sum that no other
+choice gives. And among the sums we can actually make, almost every one
+comes from a single unordered choice. These conclusions hold along a set
+of primes of *density one*, meaning that the fraction of primes covered
+tends to 100% as we look further out.
+
+**What changed from earlier work?** Diana Sulmone proved these conclusions
+under a condition involving $64^m$. This paper replaces that factor with
+$4^m$, so the condition is easier to satisfy. It also gives an explicit
+choice of $m$ for which the conclusions hold even though a condition using
+$16^m$ eventually fails. Whether 4 is the best possible base remains open.
+
+## Why zero sums appear in the title
+
+A collision $P + Q = R + S$ can be rewritten as
+$P + Q + (-R) + (-S) = O$, where $O$ is the zero point of the curve.
+Negating a point keeps its x-coordinate. This turns the collision problem
+into a counting question. **If we fix the x-coordinates, how many ways
+can we choose the y-coordinates so that the points add up to zero?**
+
+A Semaev summation polynomial takes the prescribed x-coordinates and the
+curve coefficients and produces an integer $N$. When $N$ is nonzero, the
+exponent of $p$ in the prime factorization of $|N|$ is called the *valuation*.
+The first theorem bounds the number of ordered solutions by **twice
+that exponent** for every good prime.
+
+In the example above, the four x-coordinates give $N = -258096$.
+It is divisible by 19 exactly once, so the bound allows at most **two**
+ordered zero sums with those x-coordinates in that order. The collision
+gives one. Negating all four points gives the other. The proof uses this
+kind of bound across many primes to control how often sums coincide.
+
+## The three results proved in Lean
+
+The proofs form one development. The local bound feeds into the counting
+theorem, which then applies to an explicit choice of the number of summands.
+
+### 1. A bound for fixed x-coordinates (Theorem 1, inequality (1))
+
+Fix integers $A,B$ and the curve $y^2=x^3+Ax+B$. A good prime here is a
+prime $p>3$ that does not divide $4A^3+27B^2$. For $n\ge 3$ prescribed
+integer x-coordinates, let $N=S_n(x_1,\ldots,x_n;A,B)\ne 0$. The number of
+ordered tuples of affine points modulo $p$ with those x-coordinates and
+sum $O$ is at most
+
+$$
+2\,\operatorname{ord}_p(|N|).
+$$
+
+Repeated x-coordinates are allowed. A point with $y=0$ counts once in
+its position, since it is its own negative.
+
+### 2. Counting distinct sums and unique representations (Theorem 3)
+
+Fix a nonsingular curve as above, a constant $K>0$ and any function
+$v(p)\to\infty$, which need not be monotone. One density-one set of good
+primes works for every error tolerance, uniformly for integers
+$2\le m\le K\log\log p$.
+
+Let $F$ contain all affine points with $1\le x\le\lfloor p^{1/m}\rfloor$.
+Write $mF$ for the set of sums of $m$ points from $F$, allowing repetitions.
+When $m!\ge v(p)\,4^m\log(2p)$, we have
+
+$$
+|mF|\sim\frac{|F|^m}{m!}\sim\frac{p}{m!}.
+$$
+
+Here $\sim$ means the ratio tends to one. Both uniqueness proportions
+described above tend to one as well. For $r=m-1$ on the **same interval**,
+we get $|rF|\sim |F|^r/r!$ and both uniqueness limits throughout the full
+range of $m$, without the factorial condition.
+
+### 3. An explicit number of summands (part of Corollary 7)
+
+For $\Lambda=\log\log p$, choose
+
+$$
+m=\left\lceil\frac{\Lambda}{W_0(\Lambda/(4e))}\right\rceil,
+$$
+
+where $W_0$ inverts $w\mapsto w e^w$ for $w\ge 0$. The conclusions of
+Theorem 3 hold for $m$ and $m-1$ on the same interval and density-one set.
+At this $m$, the inequality $m!\ge v(p)\,16^m\log(2p)$ eventually fails
+for every $v(p)\to\infty$. Lean sets $m(0)=m(1)=m(2)=2$ to define the
+function on all natural numbers.
+
+## From the paper to the proofs
+
+Import [`T4Complete`](T4Complete.lean) to use the full development.
+The last column links to the statements that Comparator checks.
+
+| Paper | Proof in Lean | Compared declaration |
+| --- | --- | --- |
+| Theorem 1, inequality (1) | [`T4.Geometric.semaev_V2`](T4/LocalValuation.lean#L174) | [`T4.Palomar.valuationBound`](Solution.lean#L19) |
+| Theorem 3 | [`T4.Final.theorem_factorial_unconditional_good_primes4`](T4/Factorial.lean#L28) | [`T4.Palomar.factorialAsymptotic`](Solution.lean#L27) |
+| Corollary 7, Lambert order and failure of the base-16 criterion | [`T4.Final.theorem_lambert4_unconditional`](T4/Lambert.lean#L26) | [`T4.Palomar.lambertSpecialization`](Solution.lean#L53) |
+
+**Scope of the formalization.** The paper also proves that the coefficient
+2 in the local bound is best possible. This sharpness result and its
+examples are outside the three Lean statements, as are Corollary 2,
+the unrestricted estimate (8) in Proposition 6, the general comparison
+of bases and the rounded-order difference in Corollary 7, and Corollary 8.
+
+<details>
+<summary>How the local proof works</summary>
+
+The normalization of $S_3$ gives leading coefficient $(x_1-x_2)^2$ in
+the third variable. Higher polynomials use fixed-degree Sylvester
+resultants over the integral multivariate coefficient ring. The recursion
+eliminates the intermediate x-coordinate before substituting the integer
+coordinates and curve coefficients.
+
+The proof chooses p-adic lifts so that distinct sign choices give distinct
+sums. Reduction can merge sign choices when a point is its own negative.
+A bound on the size of a Galois orbit compensates for that overcount.
+A root-valuation estimate then bounds the number of tuples in terms of
+the original integer $N$.
+
+</details>
 
 ## Reproduction
 
@@ -95,7 +208,9 @@ entire original formal source tree, including its version and hash inventory.
 
 ## Verification status
 
-The modular build covers the full T4 proof and the three public statements.
+A clean clone of [commit `49e416f`](https://github.com/Ziakun/t4-semaev-lean/commit/49e416f2f09751c74791e493b7c0c582c2512117)
+passed the build, source and metadata checks, axiom and definition audits,
+`leanchecker` and Comparator for all three statements.
 The Lean audit reports only `propext`, `Classical.choice` and `Quot.sound` for
 the three public statements. The definition audit checks the sixteen entries
 listed in `comparator.json`, including the two independently elaborated
