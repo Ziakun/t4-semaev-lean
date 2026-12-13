@@ -95,7 +95,7 @@ these x-coordinates in the prescribed order and sum $O$. If the integer
 $N=S_n(x_1,\ldots,x_n;A,B)$ is nonzero, then
 
 $$
-R_p(\mathbf{x}) \le 2\,\mathrm{ord}_p(|N|).
+R_p(\mathbf{x}) \le 2 \cdot \mathrm{ord}_p(|N|).
 $$
 
 Here $\mathrm{ord}_p(|N|)$ is the exponent of $p$ in the prime factorization
@@ -114,7 +114,7 @@ $2\le m\le K\log\log p$.
 
 Let $F$ contain all affine points with $1\le x\le\lfloor p^{1/m}\rfloor$.
 Write $mF$ for the set of sums of $m$ points from $F$, allowing repetitions.
-When $m!\ge v(p)\,4^m\log(2p)$, we have
+When $m!\ge v(p) \cdot 4^m\log(2p)$, we have
 
 $$
 |mF|\sim\frac{|F|^m}{m!}\sim\frac{p}{m!}.
@@ -135,7 +135,7 @@ $$
 
 where $W_0$ inverts $w\mapsto w e^w$ for $w\ge 0$. The conclusions of
 Theorem 3 hold for $m$ and $m-1$ on the same interval and density-one set.
-At this $m$, the inequality $m!\ge v(p)\,16^m\log(2p)$ eventually fails
+At this $m$, the inequality $m!\ge v(p) \cdot 16^m\log(2p)$ eventually fails
 for every $v(p)\to\infty$. Lean sets $m(0)=m(1)=m(2)=2$ to define the
 function on all natural numbers.
 
