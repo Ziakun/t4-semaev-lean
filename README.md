@@ -88,13 +88,11 @@ theorem, which then applies to an explicit choice of the number of summands.
 
 Fix integers $A,B$ and the curve $y^2=x^3+Ax+B$. A good prime here is a
 prime $p>3$ that does not divide $4A^3+27B^2$. For $n\ge 3$ prescribed
-integer x-coordinates, let $N=S_n(x_1,\ldots,x_n;A,B)\ne 0$. The number of
-ordered tuples of affine points modulo $p$ with those x-coordinates and
-sum $O$ is at most
+integer x-coordinates, let $N=S_n(x_1,\ldots,x_n;A,B)\ne 0$. Let $k$ be
+the exponent of $p$ in the prime factorization of $|N|$.
 
-$$
-2\,\operatorname{ord}_p(|N|).
-$$
+**At most $2k$ ordered tuples** of affine points modulo $p$ have those
+x-coordinates in the prescribed order and sum to $O$.
 
 Repeated x-coordinates are allowed. A point with $y=0$ counts once in
 its position, since it is its own negative.
@@ -136,13 +134,14 @@ function on all natural numbers.
 ## From the paper to the proofs
 
 Import [`T4Complete`](T4Complete.lean) to use the full development.
-The last column links to the statements that Comparator checks.
+The last column links to the statements checked by Comparator in
+[`Solution.lean`](Solution.lean), using their short names.
 
 | Paper | Proof in Lean | Compared declaration |
 | --- | --- | --- |
-| Theorem 1, inequality (1) | [`T4.Geometric.semaev_V2`](T4/LocalValuation.lean#L174) | [`T4.Palomar.valuationBound`](Solution.lean#L19) |
-| Theorem 3 | [`T4.Final.theorem_factorial_unconditional_good_primes4`](T4/Factorial.lean#L28) | [`T4.Palomar.factorialAsymptotic`](Solution.lean#L27) |
-| Corollary 7, Lambert order and failure of the base-16 criterion | [`T4.Final.theorem_lambert4_unconditional`](T4/Lambert.lean#L26) | [`T4.Palomar.lambertSpecialization`](Solution.lean#L53) |
+| Theorem 1, inequality (1) | [`T4.Geometric.semaev_V2`](T4/LocalValuation.lean#L174) | [`valuationBound`](Solution.lean#L19) |
+| Theorem 3 | [`T4.Final.theorem_factorial_unconditional_good_primes4`](T4/Factorial.lean#L28) | [`factorialAsymptotic`](Solution.lean#L27) |
+| Corollary 7, Lambert order and failure of the base-16 criterion | [`T4.Final.theorem_lambert4_unconditional`](T4/Lambert.lean#L26) | [`lambertSpecialization`](Solution.lean#L53) |
 
 **Scope of the formalization.** The paper also proves that the coefficient
 2 in the local bound is best possible. This sharpness result and its
@@ -198,8 +197,8 @@ implementation in Lean. Comparator checks the exported theorem statements and
 the types of the definitions explicitly listed in `comparator.json`. The
 Comparator script uses the project's Lean toolchain and the upstream sandbox.
 Its independent kernel checks are distinct from `leanchecker`.
-Local verification establishes properties of the tested Lean declarations.
-Palomar registration and mathematical peer review are separate processes.
+These checks verify the formal proofs. Independent mathematical peer
+review is a separate process.
 
 To reproduce the original single-unit version, check out `t4-source-v1` in a
 separate checkout. Follow that revision's README and run its `reproduce.py`
@@ -232,9 +231,3 @@ The [port record](provenance/patches/modulePort.md) maps the original sections
 to the new modules. The Lean source is under [Apache-2.0](LICENSE).
 OpenAI ChatGPT assisted with mathematics, proof engineering and drafting.
 OpenAI Codex prepared and checked the module port and submission files.
-
-The submission layout follows PalomarTemplate
-`2891de4c48955af824969a263d31b25e7a9a1406`, PalomarPolicy
-`948d98a183daabdf3936c9524d3900ebe896d790` and the toolchain requirements
-from PalomarSubmission `e54accd4d2753bddebc7a485cad6f6ca73ec6df5`.
-[Submission instructions](https://palomar-registry.org/how-to-submit)
