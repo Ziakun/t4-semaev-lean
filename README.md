@@ -17,6 +17,9 @@ step of a mathematical argument against its definitions and assumptions.
 
 [Read the paper (PDF)](docs/T4%20Paper.pdf) · [LaTeX source](docs/T4Paper.tex) · [The three statements in Lean](Solution.lean) · [Reproduce the checks](#reproduction)
 
+- **Preprint** on [Hexagon (2612.02823v1)](https://hexagonmath.org/2612.02823v1)
+- **Lean proof archive** on [Zenodo (DOI 10.5281/zenodo.25372243)](https://doi.org/10.5281/zenodo.25372243)
+
 ## Two pairs, one sum
 
 Take the curve $y^2 = x^3 - x + 1$ and do arithmetic modulo 19. This means
